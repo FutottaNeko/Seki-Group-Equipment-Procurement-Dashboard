@@ -287,15 +287,11 @@
             </div>
             <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
                 <button onclick="confirmClearCurrentBranch()" class="text-rose-600 hover:text-rose-800 font-semibold transition flex items-center gap-1.5">
-                    <i class="fa-solid fa-broom"></i> ล้างข้อมูลทั้งหมด (ว่างเปล่า)
+                    <i class="fa-solid fa-broom"></i> ล้างข้อมูลสาขานี้ (ว่างเปล่า)
                 </button>
                 <span class="text-slate-300 hidden sm:inline">|</span>
-                <button onclick="confirmResetCurrentBrand()" class="text-amber-600 hover:text-amber-800 font-semibold transition flex items-center gap-1.5">
-                    <i class="fa-solid fa-rotate-left"></i> คืนค่าตั้งต้น (Sumary PR.xlsx)
-                </button>
-                <span class="text-slate-300 hidden sm:inline">|</span>
-                <button onclick="confirmResetAllBrands()" class="text-slate-600 hover:text-slate-900 font-semibold transition flex items-center gap-1.5">
-                    <i class="fa-solid fa-trash-arrow-up"></i> คืนค่าตั้งต้นทั้งหมด (5 แท็บ)
+                <button onclick="confirmClearAllBrands()" class="text-slate-600 hover:text-slate-900 font-semibold transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-trash-arrow-up"></i> ล้างข้อมูลทั้งหมดเป็นค่าว่าง (ทั้ง 5 แท็บ)
                 </button>
             </div>
         </div>
@@ -612,8 +608,8 @@
     </div>
 
     <script>
-        // Storage Key เวอร์ชันใหม่ (v4) รองรับคอลัมน์ Due Date และข้อมูล 5 แท็บครบถ้วน
-        const STORAGE_KEY = 'seki_group_pr_dashboard_v4_due_date';
+        // Storage Key เวอร์ชันใหม่ ค่าเริ่มต้นว่างเปล่าทั้งหมดทุกสาขา
+        const STORAGE_KEY = 'seki_group_pr_dashboard_empty_default_v1';
 
         // ชุดอุปกรณ์มาตรฐานเปิดสาขา (18 รายการ) สำหรับกดโหลดในสาขาที่ว่างอยู่
         const STANDARD_BRANCH_TEMPLATE = [
@@ -641,130 +637,30 @@
             { category: "ระบบ CCTV", name: "กล้อง IP Camera", qty: 8, quotation: true, pr: true, date: "", dueDate: "", status: "รอดำเนินการ", vendor: "-", note: "" }
         ];
 
-        // ข้อมูลตั้งต้นแยก 5 แท็บหลักอิสระ พร้อมครบ 18 สาขา/ส่วนงาน และ Request Date + Due Date จาก Sumary PR.xlsx
+        // ข้อมูลตั้งต้นแยก 5 แท็บหลักอิสระ พร้อมครบ 20 สาขา/ส่วนงาน (ทุกสาขาเริ่มจากตารางเปล่า items: [])
         function getDefaultDatabase() {
             return {
                 handroll: {
                     activeBranchId: 'br_hr_t21',
                     branches: [
-                        {
-                            id: 'br_hr_t21',
-                            name: 'สาขา Terminal 21 Asok',
-                            items: [
-                                {
-                                    id: 101,
-                                    category: "Hardware",
-                                    name: "UPS (เครื่องสำรองไฟฟ้า) SYNDOME ECO II-1200-LCD (1200VA/720WATT) (PR-04)",
-                                    qty: 1,
-                                    quotation: true,
-                                    pr: true,
-                                    date: "2026-11-24",
-                                    dueDate: "2026-11-27",
-                                    status: "รอดำเนินการ",
-                                    vendor: "-",
-                                    note: "สำหรับร้าน Mini Handroll สาขา Terminal 21 Asok (กำลังดำเนินการเปิด PR)"
-                                }
-                            ]
-                        },
-                        {
-                            id: 'br_hr_emsphere',
-                            name: 'สาขา Emsphere ชั้น G',
-                            items: []
-                        },
-                        {
-                            id: 'br_hr_promenade',
-                            name: 'สาขา The Promenade ชั้น 2',
-                            items: []
-                        },
-                        {
-                            id: 'br_hr_ladprao',
-                            name: 'สาขา Central Ladprao ชั้น 4 (Shamen)',
-                            items: []
-                        }
+                        { id: 'br_hr_t21', name: 'สาขา Terminal 21 Asok', items: [] },
+                        { id: 'br_hr_emsphere', name: 'สาขา Emsphere ชั้น G', items: [] },
+                        { id: 'br_hr_promenade', name: 'สาขา The Promenade ชั้น 2', items: [] },
+                        { id: 'br_hr_ladprao', name: 'สาขา Central Ladprao ชั้น 4 (Shamen)', items: [] }
                     ]
                 },
                 tonkatsu: {
                     activeBranchId: 'br_tk_emq',
                     branches: [
-                        {
-                            id: 'br_tk_emq',
-                            name: 'สาขา Emquatier',
-                            items: [
-                                {
-                                    id: 201,
-                                    category: "Hardware",
-                                    name: "ฟิล์มกระจก รุ่น Galaxy Tab S10 FE (PR-05)",
-                                    qty: 3,
-                                    quotation: true,
-                                    pr: true,
-                                    date: "2026-11-24",
-                                    dueDate: "2026-11-26",
-                                    status: "รอดำเนินการ",
-                                    vendor: "-",
-                                    note: "สำหรับร้าน Tonkatsu สาขา Emquatier (ด่วน)"
-                                },
-                                {
-                                    id: 202,
-                                    category: "Hardware",
-                                    name: "เคสใส รุ่น Galaxy Tab S10 FE (PR-05)",
-                                    qty: 3,
-                                    quotation: true,
-                                    pr: true,
-                                    date: "2026-11-24",
-                                    dueDate: "2026-11-26",
-                                    status: "รอดำเนินการ",
-                                    vendor: "-",
-                                    note: "สำหรับร้าน Tonkatsu สาขา Emquatier (ด่วน)"
-                                },
-                                {
-                                    id: 203,
-                                    category: "Hardware",
-                                    name: "UPS (เครื่องสำรองไฟฟ้า) SYNDOME ECO II-1200-LCD (1200VA/720WATT) (PR-05)",
-                                    qty: 1,
-                                    quotation: true,
-                                    pr: true,
-                                    date: "2026-11-24",
-                                    dueDate: "2026-11-26",
-                                    status: "รอดำเนินการ",
-                                    vendor: "-",
-                                    note: "สำหรับร้าน Tonkatsu สาขา Emquatier (ด่วน)"
-                                }
-                            ]
-                        },
-                        {
-                            id: 'br_tk_paragon',
-                            name: 'สาขา Siam Paragon ชั้น G',
-                            items: []
-                        }
+                        { id: 'br_tk_emq', name: 'สาขา Emquatier', items: [] },
+                        { id: 'br_tk_paragon', name: 'สาขา Siam Paragon ชั้น G', items: [] }
                     ]
                 },
                 roka: {
                     activeBranchId: 'br_rk_siam',
                     branches: [
-                        {
-                            id: 'br_rk_siam',
-                            name: 'สาขา Siam Square',
-                            items: [
-                                {
-                                    id: 301,
-                                    category: "Hardware",
-                                    name: "UPS (เครื่องสำรองไฟฟ้า) SYNDOME ECO II-1200-LCD (1200VA/720WATT) (PR-03)",
-                                    qty: 3,
-                                    quotation: true,
-                                    pr: true,
-                                    date: "2026-11-24",
-                                    dueDate: "2026-11-26",
-                                    status: "รอดำเนินการ",
-                                    vendor: "-",
-                                    note: "สำหรับร้าน Sushi Roka สาขา Siamsquare (กำลังดำเนินการเปิด PR)"
-                                }
-                            ]
-                        },
-                        {
-                            id: 'br_rk_bangna',
-                            name: 'สาขา Central Bangna ชั้น 5',
-                            items: []
-                        }
+                        { id: 'br_rk_siam', name: 'สาขา Siam Square', items: [] },
+                        { id: 'br_rk_bangna', name: 'สาขา Central Bangna ชั้น 5', items: [] }
                     ]
                 },
                 seki: {
@@ -785,122 +681,8 @@
                 hq: {
                     activeBranchId: 'br_hq_central',
                     branches: [
-                        {
-                            id: 'br_hq_central',
-                            name: 'ส่วนกลาง (Infrastructure & ระบบบริษัท)',
-                            items: [
-                                {
-                                    id: 401,
-                                    category: "Software & License",
-                                    name: "Enterprise Cloud - Nutanix 1 VM (CPU 4 Cores, RAM 16 GB, Disk 500 GB, Windows Server) รวม Anti Virus CrowdStrike - MSSP Advanced Defend 1 License / สัญญา 12 เดือน (16/11/2026 - 15/11/2027) (PR-01)",
-                                    qty: 1,
-                                    quotation: true,
-                                    pr: true,
-                                    date: "2026-11-24",
-                                    dueDate: "2026-11-27",
-                                    status: "รอดำเนินการ",
-                                    vendor: "United Information Highway (UIH) / QO-2026100889 (5,350/เดือน)",
-                                    note: "ต่อสัญญา Cloud Service - สัญญาเริ่ม 16/11/2026 แล้ว ใบเสนอราคาลงวันที่ 16-Oct-2026 อายุ 30 วัน ควรขอยืนยันราคาใหม่"
-                                },
-                                {
-                                    id: 402,
-                                    category: "Software & License",
-                                    name: "Domain Name Renewal Fee therestaurantgroup.co.th (30/11/2026 - 29/11/2027) (PR-02)",
-                                    qty: 1,
-                                    quotation: true,
-                                    pr: true,
-                                    date: "2026-11-24",
-                                    dueDate: "2026-11-27",
-                                    status: "รอดำเนินการ",
-                                    vendor: "T.H.NIC / Invoice 21900171422",
-                                    note: "ต่ออายุ Domain - ต้องชำระภายใน 04/12/2026 (หมดอายุ 29/11/2026)"
-                                },
-                                {
-                                    id: 403,
-                                    category: "Hardware",
-                                    name: "Tablet Samsung Galaxy Tab S10 FE (Wi-Fi) (PR-03)",
-                                    qty: 2,
-                                    quotation: true,
-                                    pr: true,
-                                    date: "2026-11-24",
-                                    dueDate: "2026-11-26",
-                                    status: "รอดำเนินการ",
-                                    vendor: "-",
-                                    note: "สำรองกรณีหน้าสาขามีปัญหา (ด่วน)"
-                                },
-                                {
-                                    id: 404,
-                                    category: "Hardware",
-                                    name: "ฟิล์มกระจก รุ่น Galaxy Tab S10 FE (PR-03)",
-                                    qty: 2,
-                                    quotation: true,
-                                    pr: true,
-                                    date: "2026-11-24",
-                                    dueDate: "2026-11-26",
-                                    status: "รอดำเนินการ",
-                                    vendor: "-",
-                                    note: "สำรองกรณีหน้าสาขามีปัญหา (ด่วน)"
-                                },
-                                {
-                                    id: 405,
-                                    category: "Hardware",
-                                    name: "เคสใส รุ่น Galaxy Tab S10 FE (PR-03)",
-                                    qty: 2,
-                                    quotation: true,
-                                    pr: true,
-                                    date: "2026-11-24",
-                                    dueDate: "2026-11-26",
-                                    status: "รอดำเนินการ",
-                                    vendor: "-",
-                                    note: "สำรองกรณีหน้าสาขามีปัญหา (ด่วน)"
-                                }
-                            ]
-                        },
-                        {
-                            id: 'br_hq_newstaff',
-                            name: 'อุปกรณ์พนักงานใหม่ / ฝ่ายปฏิบัติการ',
-                            items: [
-                                {
-                                    id: 406,
-                                    category: "Hardware",
-                                    name: "NOTEBOOK LENOVO (CPU Core i5, RAM 16GB, Storage 512GB M.2/SSD, OS Win11 Pro OEM) (PR-06)",
-                                    qty: 4,
-                                    quotation: true,
-                                    pr: true,
-                                    date: "2026-11-10",
-                                    dueDate: "2026-11-17",
-                                    status: "กำลังจัดส่ง",
-                                    vendor: "-",
-                                    note: "สำหรับพนักงานใหม่ 4 ท่าน (บุญสิตา, วรชัย, ศิริวัฒน์, นริศร) - ส่ง PR แล้ว รอจัดซื้อ (เลยกำหนด 7 วัน)"
-                                },
-                                {
-                                    id: 407,
-                                    category: "Hardware",
-                                    name: "เมาส์ไร้สาย (กรณีถ้าไม่แถมมาด้วย) (PR-06)",
-                                    qty: 4,
-                                    quotation: true,
-                                    pr: true,
-                                    date: "2026-11-10",
-                                    dueDate: "2026-11-17",
-                                    status: "กำลังจัดส่ง",
-                                    vendor: "-",
-                                    note: "สำหรับพนักงานใหม่ 4 คน - ส่ง PR แล้ว รอจัดซื้อ"
-                                },
-                                {
-                                    id: 408,
-                                    category: "Hardware",
-                                    name: "กระเป๋าสะพาย (กรณีถ้าไม่แถมมาด้วย) (PR-06)",
-                                    qty: 4,
-                                    quotation: true,
-                                    pr: true,
-                                    date: "2026-11-10",
-                                    dueDate: "2026-11-17",
-                                    status: "กำลังจัดส่ง",
-                                    vendor: "-",
-                                    note: "สำหรับพนักงานใหม่ 4 คน - ส่ง PR แล้ว รอจัดซื้อ"
-                                }
-                            ]
-                        }
+                        { id: 'br_hq_central', name: 'ส่วนกลาง (Infrastructure & ระบบบริษัท)', items: [] },
+                        { id: 'br_hq_newstaff', name: 'อุปกรณ์พนักงานใหม่ / ฝ่ายปฏิบัติการ', items: [] }
                     ]
                 }
             };
@@ -1554,53 +1336,23 @@
             );
         }
 
-        function confirmResetCurrentBrand() {
-            const branch = getActiveBranch();
-            const brandTitle = BRAND_META[currentBrand].title;
-            if (!branch) return;
-
+        function confirmClearAllBrands() {
             openConfirmModal(
-                `คืนค่าตั้งต้น (Sumary PR.xlsx) - ${branch.name}`,
-                `ระบบจะคืนค่ารายการอุปกรณ์ตั้งต้นจากไฟล์ Sumary PR.xlsx สำหรับ "${branch.name}" (${brandTitle}) คุณแน่ใจหรือไม่?`,
+                'ล้างข้อมูลทั้งหมดเป็นค่าว่าง (ทั้ง 5 แท็บ)',
+                'ข้อมูลอุปกรณ์ทั้งหมดของ Hand Roll, Tonkatsu, Roka, Sushi Seki และ HQ จะถูกล้างเป็นค่าว่างทั้งหมด คุณแน่ใจหรือไม่?',
                 () => {
-                    const defaults = getDefaultDatabase();
-                    const defaultBranch = defaults[currentBrand]?.branches?.find(b => b.id === branch.id);
-                    if (defaultBranch) {
-                        branch.items = defaultBranch.items;
-                    } else {
-                        branch.items = [];
-                    }
+                    ALL_TAB_KEYS.forEach(key => {
+                        if (db[key] && Array.isArray(db[key].branches)) {
+                            db[key].branches.forEach(br => {
+                                br.items = [];
+                            });
+                        }
+                    });
                     saveDatabase();
                     renderBranchTabs();
                     updateStats();
                     renderTable();
-                    showToast(`คืนค่าตั้งต้นสำหรับ "${branch.name}" เรียบร้อย`);
-                }
-            );
-        }
-
-        function confirmResetAllBrands() {
-            openConfirmModal(
-                'คืนค่าตั้งต้นทั้งหมด (ทั้ง 5 แท็บ)',
-                'ข้อมูลทั้งหมดของ Hand Roll, Tonkatsu, Roka, Sushi Seki และ HQ จะถูกคืนค่ากลับเป็นข้อมูลเริ่มต้นจาก Sumary PR.xlsx คุณแน่ใจหรือไม่?',
-                () => {
-                    db = getDefaultDatabase();
-                    saveDatabase();
-                    switchBrand(currentBrand);
-                    showToast('คืนค่าตั้งต้นทั้งหมดเรียบร้อย');
-                }
-            );
-        }
-
-        function confirmResetAllBrands() {
-            openConfirmModal(
-                'รีเซ็ตข้อมูลทั้งหมด (ทั้ง 5 แท็บ)',
-                'ข้อมูลทั้งหมดของ Hand Roll, Tonkatsu, Roka, Sushi Seki และ HQ จะถูกรีเซ็ตกลับเป็นข้อมูลเริ่มต้น คุณแน่ใจหรือไม่?',
-                () => {
-                    db = getDefaultDatabase();
-                    saveDatabase();
-                    switchBrand(currentBrand);
-                    showToast('รีเซ็ตข้อมูลทั้งหมดเรียบร้อย');
+                    showToast('ล้างข้อมูลทั้งหมดเป็นค่าว่างเรียบร้อย');
                 }
             );
         }
