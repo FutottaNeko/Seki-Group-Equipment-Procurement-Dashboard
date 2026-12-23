@@ -69,31 +69,7 @@
 
                 <!-- 5 Brand / HQ Selector Tabs -->
                 <div class="flex items-center gap-1.5 bg-slate-100 p-1.5 rounded-2xl overflow-x-auto custom-scrollbar" id="brandTabsContainer">
-                    <button onclick="switchBrand('handroll')" id="tab-handroll" class="brand-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap">
-                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-                        <span>Hand Roll</span>
-                        <span id="count-brand-handroll" class="px-1.5 py-0.5 text-[11px] rounded-full bg-white/80 text-slate-700 font-bold">0</span>
-                    </button>
-                    <button onclick="switchBrand('tonkatsu')" id="tab-tonkatsu" class="brand-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap">
-                        <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
-                        <span>Tonkatsu</span>
-                        <span id="count-brand-tonkatsu" class="px-1.5 py-0.5 text-[11px] rounded-full bg-white/80 text-slate-700 font-bold">0</span>
-                    </button>
-                    <button onclick="switchBrand('roka')" id="tab-roka" class="brand-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap">
-                        <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
-                        <span>Roka</span>
-                        <span id="count-brand-roka" class="px-1.5 py-0.5 text-[11px] rounded-full bg-white/80 text-slate-700 font-bold">0</span>
-                    </button>
-                    <button onclick="switchBrand('seki')" id="tab-seki" class="brand-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap">
-                        <span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>
-                        <span>Sushi Seki</span>
-                        <span id="count-brand-seki" class="px-1.5 py-0.5 text-[11px] rounded-full bg-white/80 text-slate-700 font-bold">0</span>
-                    </button>
-                    <button onclick="switchBrand('hq')" id="tab-hq" class="brand-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap">
-                        <span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
-                        <span>HQ / สำนักงานใหญ่</span>
-                        <span id="count-brand-hq" class="px-1.5 py-0.5 text-[11px] rounded-full bg-white/80 text-slate-700 font-bold">0</span>
-                    </button>
+                    <!-- Rendered dynamically via renderBrandTabs() -->
                 </div>
             </div>
         </div>
@@ -473,6 +449,76 @@
         </div>
     </div>
 
+    <!-- Modal 6: Add New Brand Modal -->
+    <div id="addBrandModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full shadow-xl border border-slate-200 overflow-hidden">
+            <div class="px-5 py-4 bg-slate-800 text-white flex items-center justify-between">
+                <h3 class="text-sm font-bold flex items-center gap-2">
+                    <i class="fa-solid fa-layer-group text-emerald-400"></i> เพิ่มแบรนด์ใหม่
+                </h3>
+                <button onclick="closeAddBrandModal()" class="text-slate-400 hover:text-white transition">
+                    <i class="fa-solid fa-xmark text-base"></i>
+                </button>
+            </div>
+            <form onsubmit="handleAddBrandSubmit(event)" class="p-5 space-y-4 text-xs sm:text-sm">
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">ชื่อแบรนด์ (เต็ม) <span class="text-rose-500">*</span></label>
+                    <input type="text" id="newBrandTitleInput" required placeholder="เช่น Ramen Seki, Shabu Seki"
+                        class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-slate-400">
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">ชื่อย่อแสดงบนแท็บ <span class="text-rose-500">*</span></label>
+                    <input type="text" id="newBrandShortInput" required placeholder="เช่น Ramen, Shabu"
+                        class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-slate-400">
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">ชื่อสาขาแรกเริ่มต้น <span class="text-rose-500">*</span></label>
+                    <input type="text" id="newBrandFirstBranchInput" required value="สาขาหลัก / สาขาแรก"
+                        class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-slate-400">
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-700 mb-2">เลือกธีมสีประจำแบรนด์</label>
+                    <div class="grid grid-cols-3 gap-2">
+                        <label class="flex items-center gap-2 p-2 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer hover:bg-slate-100">
+                            <input type="radio" name="newBrandColor" value="emerald" checked>
+                            <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                            <span class="text-xs font-semibold">เขียว</span>
+                        </label>
+                        <label class="flex items-center gap-2 p-2 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer hover:bg-slate-100">
+                            <input type="radio" name="newBrandColor" value="amber">
+                            <span class="w-3 h-3 rounded-full bg-amber-500"></span>
+                            <span class="text-xs font-semibold">ส้ม/เหลือง</span>
+                        </label>
+                        <label class="flex items-center gap-2 p-2 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer hover:bg-slate-100">
+                            <input type="radio" name="newBrandColor" value="rose">
+                            <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                            <span class="text-xs font-semibold">ชมพู/แดง</span>
+                        </label>
+                        <label class="flex items-center gap-2 p-2 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer hover:bg-slate-100">
+                            <input type="radio" name="newBrandColor" value="indigo">
+                            <span class="w-3 h-3 rounded-full bg-indigo-500"></span>
+                            <span class="text-xs font-semibold">น้ำเงิน</span>
+                        </label>
+                        <label class="flex items-center gap-2 p-2 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer hover:bg-slate-100">
+                            <input type="radio" name="newBrandColor" value="violet">
+                            <span class="w-3 h-3 rounded-full bg-violet-500"></span>
+                            <span class="text-xs font-semibold">ม่วง</span>
+                        </label>
+                        <label class="flex items-center gap-2 p-2 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer hover:bg-slate-100">
+                            <input type="radio" name="newBrandColor" value="cyan">
+                            <span class="w-3 h-3 rounded-full bg-cyan-500"></span>
+                            <span class="text-xs font-semibold">ฟ้า</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
+                    <button type="button" onclick="closeAddBrandModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold transition">ยกเลิก</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow-xs transition">สร้างแบรนด์</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <!-- Modal 5: Gemini AI Document Upload & Preview Modal -->
     <div id="aiUploadModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-5xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
@@ -610,79 +656,64 @@
     <script>
         // Storage Key เวอร์ชันใหม่ ค่าเริ่มต้นว่างเปล่าทั้งหมดทุกสาขา
         const STORAGE_KEY = 'seki_group_pr_dashboard_empty_default_v1';
+        const CUSTOM_BRANDS_META_KEY = 'seki_group_custom_brands_meta_v1';
 
-        // ชุดอุปกรณ์มาตรฐานเปิดสาขา (18 รายการ) สำหรับกดโหลดในสาขาที่ว่างอยู่
-        const STANDARD_BRANCH_TEMPLATE = [
-            // Hardware (10 รายการ)
-            { category: "Hardware", name: "เครื่องคีย์ขาย ( POS - POSIFLEX )", qty: 1, quotation: true, pr: true, date: "", dueDate: "", status: "รอดำเนินการ", vendor: "-", note: "" },
-            { category: "Hardware", name: "เครื่องอ่านบาร์โค้ด ( 1D2D Honeywell )", qty: 1, quotation: true, pr: true, date: "", dueDate: "", status: "รอดำเนินการ", vendor: "-", note: "" },
-            { category: "Hardware", name: "ลิ้นชักเก็บเงิน ( Cash Drawers )", qty: 1, quotation: true, pr: true, date: "", dueDate: "", status: "รอดำเนินการ", vendor: "-", note: "" },
-            { category: "Hardware", name: "เครื่อง ( Tablet ) Galaxy S10 ( Tab S10 FE GY 10.9\" wifi )", qty: 3, quotation: true, pr: true, date: "", dueDate: "", status: "รอดำเนินการ", vendor: "-", note: "" },
-            { category: "Hardware", name: "เครื่องพิมพ์บิล ( Printer Thermal Receipt ) Epson TM88VII", qty: 5, quotation: true, pr: true, date: "", dueDate: "", status: "รอดำเนินการ", vendor: "-", note: "" },
-            { category: "Hardware", name: "เครื่องปริ้น A4 ( BROTHER DCP-T530W )", qty: 1, quotation: true, pr: true, date: "", dueDate: "", status: "รอดำเนินการ", vendor: "-", note: "" },
-            { category: "Hardware", name: "มือถือสาขา ( Samsung Galaxy 6+128GB พร้อม Sim รายเดือน )", qty: 1, quotation: true, pr: true, date: "", dueDate: "", status: "รอดำเนินการ", vendor: "-", note: "" },
-            { category: "Hardware", name: "Notebook", qty: 1, quotation: true, pr: true, date: "", dueDate: "", status: "รอดำเนินการ", vendor: "-", note: "" },
-            { category: "Hardware", name: "TP-link Gigabit Switching 16 Port POE", qty: 1, quotation: true, pr: true, date: "", dueDate: "", status: "รอดำเนินการ", vendor: "-", note: "" },
-            { category: "Hardware", name: "คีย์บอร์ด + เมาส์ 2IN1 USB LOGITECH MK200 BLACK", qty: 1, quotation: true, pr: true, date: "", dueDate: "", status: "รอดำเนินการ", vendor: "-", note: "" },
-            // Software & License (2 รายการ)
-            { category: "Software & License", name: "pRoMiSe Restaurant New Version (ค่าเชื่อมข้อมูล HQ)", qty: 1, quotation: false, pr: false, date: "", dueDate: "", status: "รอดำเนินการ", vendor: "-", note: "" },
-            { category: "Software & License", name: "Microsoft 365 Business Basic", qty: 1, quotation: true, pr: false, date: "", dueDate: "", status: "รอดำเนินการ", vendor: "-", note: "" },
-            // Internet & Network (3 รายการ)
-            { category: "Internet & Network", name: "Internet SIM + SIM (ต่อ 1 เดือน)", qty: 1, quotation: true, pr: true, date: "", dueDate: "", status: "รอดำเนินการ", vendor: "-", note: "" },
-            { category: "Internet & Network", name: "Internet Fiber (ค่าเดินสายภายในอาคาร)", qty: 1, quotation: true, pr: true, date: "", dueDate: "", status: "รอดำเนินการ", vendor: "-", note: "" },
-            { category: "Internet & Network", name: "Access Point TP-Link Omada (EAP653)", qty: 1, quotation: true, pr: true, date: "", dueDate: "", status: "รอดำเนินการ", vendor: "-", note: "" },
-            // ระบบ CCTV (3 รายการ)
-            { category: "ระบบ CCTV", name: "NVR 1 เครื่อง", qty: 1, quotation: true, pr: true, date: "", dueDate: "", status: "รอดำเนินการ", vendor: "-", note: "" },
-            { category: "ระบบ CCTV", name: "HDD รองรับการบันทึก 30 วัน", qty: 1, quotation: true, pr: true, date: "", dueDate: "", status: "รอดำเนินการ", vendor: "-", note: "" },
-            { category: "ระบบ CCTV", name: "กล้อง IP Camera", qty: 8, quotation: true, pr: true, date: "", dueDate: "", status: "รอดำเนินการ", vendor: "-", note: "" }
-        ];
+        const BRAND_COLOR_PRESETS = {
+            emerald: { dot: "bg-emerald-500", logoBg: "bg-emerald-600", badgeClass: "bg-emerald-50 text-emerald-700 border-emerald-200", activeTabClass: "bg-white text-emerald-700 shadow-xs", activeBranchClass: "bg-emerald-600 text-white border-emerald-600 shadow-xs", activeCatClass: "bg-emerald-600 text-white shadow-xs", addBtnClass: "bg-emerald-600 hover:bg-emerald-700" },
+            amber:   { dot: "bg-amber-500",   logoBg: "bg-amber-600",   badgeClass: "bg-amber-50 text-amber-800 border-amber-200",       activeTabClass: "bg-white text-amber-700 shadow-xs",   activeBranchClass: "bg-amber-600 text-white border-amber-600 shadow-xs",     activeCatClass: "bg-amber-600 text-white shadow-xs",   addBtnClass: "bg-amber-600 hover:bg-amber-700" },
+            rose:    { dot: "bg-rose-500",    logoBg: "bg-rose-600",    badgeClass: "bg-rose-50 text-rose-700 border-rose-200",         activeTabClass: "bg-white text-rose-700 shadow-xs",    activeBranchClass: "bg-rose-600 text-white border-rose-600 shadow-xs",       activeCatClass: "bg-rose-600 text-white shadow-xs",    addBtnClass: "bg-rose-600 hover:bg-rose-700" },
+            indigo:  { dot: "bg-indigo-500",  logoBg: "bg-indigo-600",  badgeClass: "bg-indigo-50 text-indigo-700 border-indigo-200",   activeTabClass: "bg-white text-indigo-700 shadow-xs",  activeBranchClass: "bg-indigo-600 text-white border-indigo-600 shadow-xs",   activeCatClass: "bg-indigo-600 text-white shadow-xs",  addBtnClass: "bg-indigo-600 hover:bg-indigo-700" },
+            violet:  { dot: "bg-violet-500",  logoBg: "bg-violet-600",  badgeClass: "bg-violet-50 text-violet-700 border-violet-200",   activeTabClass: "bg-white text-violet-700 shadow-xs",  activeBranchClass: "bg-violet-600 text-white border-violet-600 shadow-xs",   activeCatClass: "bg-violet-600 text-white shadow-xs",  addBtnClass: "bg-violet-600 hover:bg-violet-700" },
+            cyan:    { dot: "bg-cyan-500",    logoBg: "bg-cyan-600",    badgeClass: "bg-cyan-50 text-cyan-700 border-cyan-200",         activeTabClass: "bg-white text-cyan-700 shadow-xs",    activeBranchClass: "bg-cyan-600 text-white border-cyan-600 shadow-xs",       activeCatClass: "bg-cyan-600 text-white shadow-xs",    addBtnClass: "bg-cyan-600 hover:bg-cyan-700" },
+            slate:   { dot: "bg-slate-700",   logoBg: "bg-slate-800",   badgeClass: "bg-slate-100 text-slate-800 border-slate-300",     activeTabClass: "bg-white text-slate-900 shadow-xs",   activeBranchClass: "bg-slate-800 text-white border-slate-800 shadow-xs",     activeCatClass: "bg-slate-800 text-white shadow-xs",   addBtnClass: "bg-slate-800 hover:bg-slate-900" }
+        };
 
-        // ข้อมูลตั้งต้นแยก 5 แท็บหลักอิสระ พร้อมครบ 20 สาขา/ส่วนงาน (ทุกสาขาเริ่มจากตารางเปล่า items: [])
+        // Default Empty Database for all 5 tabs
         function getDefaultDatabase() {
             return {
                 handroll: {
-                    activeBranchId: 'br_hr_t21',
+                    activeBranchId: 'br_handroll_1',
                     branches: [
-                        { id: 'br_hr_t21', name: 'สาขา Terminal 21 Asok', items: [] },
-                        { id: 'br_hr_emsphere', name: 'สาขา Emsphere ชั้น G', items: [] },
-                        { id: 'br_hr_promenade', name: 'สาขา The Promenade ชั้น 2', items: [] },
-                        { id: 'br_hr_ladprao', name: 'สาขา Central Ladprao ชั้น 4 (Shamen)', items: [] }
+                        { id: 'br_handroll_1', name: 'สาขา Terminal 21 Asok', items: [] },
+                        { id: 'br_handroll_2', name: 'สาขา Emsphere ชั้น G', items: [] },
+                        { id: 'br_handroll_3', name: 'สาขา The Promenade ชั้น 2', items: [] },
+                        { id: 'br_handroll_4', name: 'สาขา Central Ladprao ชั้น 4 (Shamen)', items: [] }
                     ]
                 },
                 tonkatsu: {
-                    activeBranchId: 'br_tk_emq',
+                    activeBranchId: 'br_tonkatsu_1',
                     branches: [
-                        { id: 'br_tk_emq', name: 'สาขา Emquatier', items: [] },
-                        { id: 'br_tk_paragon', name: 'สาขา Siam Paragon ชั้น G', items: [] }
+                        { id: 'br_tonkatsu_1', name: 'สาขา Emquatier', items: [] },
+                        { id: 'br_tonkatsu_2', name: 'สาขา Siam Paragon ชั้น G', items: [] }
                     ]
                 },
                 roka: {
-                    activeBranchId: 'br_rk_siam',
+                    activeBranchId: 'br_roka_1',
                     branches: [
-                        { id: 'br_rk_siam', name: 'สาขา Siam Square', items: [] },
-                        { id: 'br_rk_bangna', name: 'สาขา Central Bangna ชั้น 5', items: [] }
+                        { id: 'br_roka_1', name: 'สาขา Siam Square', items: [] },
+                        { id: 'br_roka_2', name: 'สาขา Central Bangna ชั้น 5', items: [] }
                     ]
                 },
                 seki: {
-                    activeBranchId: 'br_sk_eq',
+                    activeBranchId: 'br_seki_1',
                     branches: [
-                        { id: 'br_sk_eq', name: 'สาขา Emquartier ชั้น 4 (EQ)', items: [] },
-                        { id: 'br_sk_pg', name: 'สาขา Siam Paragon ชั้น 5 (PG)', items: [] },
-                        { id: 'br_sk_pgg', name: 'สาขา Siam Paragon ชั้น G (PGG)', items: [] },
-                        { id: 'br_sk_cl', name: 'สาขา Central Ladprao ชั้น 4 (CL)', items: [] },
-                        { id: 'br_sk_ctw', name: 'สาขา Central World ชั้น 7 (CTW)', items: [] },
-                        { id: 'br_sk_ev', name: 'สาขา Central Eastville ชั้น 2 (EV)', items: [] },
-                        { id: 'br_sk_bk', name: 'สาขา The Mall Bangkapi ชั้น 3 (BK)', items: [] },
-                        { id: 'br_sk_mb', name: 'สาขา Mega Bangna ชั้น 1 (MB)', items: [] },
-                        { id: 'br_sk_ng', name: 'สาขา The Mall Ngamwongwan ชั้น 5 (NG)', items: [] },
-                        { id: 'br_sk_wv', name: 'สาขา Central Westville ชั้น G (WV)', items: [] }
+                        { id: 'br_seki_1', name: 'สาขา Emquartier ชั้น 4 (EQ)', items: [] },
+                        { id: 'br_seki_2', name: 'สาขา Siam Paragon ชั้น 5 (PG)', items: [] },
+                        { id: 'br_seki_3', name: 'สาขา Siam Paragon ชั้น G (PGG)', items: [] },
+                        { id: 'br_seki_4', name: 'สาขา Central Ladprao ชั้น 4 (CL)', items: [] },
+                        { id: 'br_seki_5', name: 'สาขา Central World ชั้น 7 (CTW)', items: [] },
+                        { id: 'br_seki_6', name: 'สาขา Central Eastville ชั้น 2 (EV)', items: [] },
+                        { id: 'br_seki_7', name: 'สาขา The Mall Bangkapi ชั้น 3 (BK)', items: [] },
+                        { id: 'br_seki_8', name: 'สาขา Mega Bangna ชั้น 1 (MB)', items: [] },
+                        { id: 'br_seki_9', name: 'สาขา The Mall Ngamwongwan ชั้น 5 (NG)', items: [] },
+                        { id: 'br_seki_10', name: 'สาขา Central Westville ชั้น G (WV)', items: [] }
                     ]
                 },
                 hq: {
-                    activeBranchId: 'br_hq_central',
+                    activeBranchId: 'br_hq_1',
                     branches: [
-                        { id: 'br_hq_central', name: 'ส่วนกลาง (Infrastructure & ระบบบริษัท)', items: [] },
-                        { id: 'br_hq_newstaff', name: 'อุปกรณ์พนักงานใหม่ / ฝ่ายปฏิบัติการ', items: [] }
+                        { id: 'br_hq_1', name: 'ส่วนกลาง (Infrastructure & ระบบบริษัท)', items: [] },
+                        { id: 'br_hq_2', name: 'อุปกรณ์พนักงานใหม่ / ฝ่ายปฏิบัติการ', items: [] }
                     ]
                 }
             };
@@ -695,6 +726,7 @@
                 shortName: "Hand Roll",
                 sectionLabel: "สาขา:",
                 addBtnText: "เพิ่มสาขา",
+                dot: "bg-emerald-500",
                 logoBg: "bg-emerald-600",
                 badgeClass: "bg-emerald-50 text-emerald-700 border-emerald-200",
                 activeTabClass: "bg-white text-emerald-700 shadow-xs",
@@ -707,6 +739,7 @@
                 shortName: "Tonkatsu",
                 sectionLabel: "สาขา:",
                 addBtnText: "เพิ่มสาขา",
+                dot: "bg-amber-500",
                 logoBg: "bg-amber-600",
                 badgeClass: "bg-amber-50 text-amber-800 border-amber-200",
                 activeTabClass: "bg-white text-amber-700 shadow-xs",
@@ -719,6 +752,7 @@
                 shortName: "Roka",
                 sectionLabel: "สาขา:",
                 addBtnText: "เพิ่มสาขา",
+                dot: "bg-rose-500",
                 logoBg: "bg-rose-600",
                 badgeClass: "bg-rose-50 text-rose-700 border-rose-200",
                 activeTabClass: "bg-white text-rose-700 shadow-xs",
@@ -731,6 +765,7 @@
                 shortName: "Sushi Seki",
                 sectionLabel: "สาขาหน้าร้าน (10 สาขา):",
                 addBtnText: "เพิ่มสาขา",
+                dot: "bg-indigo-500",
                 logoBg: "bg-indigo-600",
                 badgeClass: "bg-indigo-50 text-indigo-700 border-indigo-200",
                 activeTabClass: "bg-white text-indigo-700 shadow-xs",
@@ -743,6 +778,7 @@
                 shortName: "HQ",
                 sectionLabel: "ส่วนงาน / แผนก:",
                 addBtnText: "เพิ่มส่วนงาน",
+                dot: "bg-slate-700",
                 logoBg: "bg-slate-800",
                 badgeClass: "bg-slate-100 text-slate-800 border-slate-300",
                 activeTabClass: "bg-white text-slate-900 shadow-xs",
@@ -752,9 +788,7 @@
             }
         };
 
-        const ALL_TAB_KEYS = ['handroll', 'tonkatsu', 'roka', 'seki', 'hq'];
-
-        // Application State
+        let ALL_TAB_KEYS = ['handroll', 'tonkatsu', 'roka', 'seki', 'hq'];
         let db = {};
         let currentBrand = 'handroll';
         let currentCategory = 'ALL';
@@ -779,12 +813,39 @@
 
         // Load or Initialize Database safely
         function initDatabase() {
+            // Load custom brands metadata if present
+            try {
+                const rawMeta = localStorage.getItem(CUSTOM_BRANDS_META_KEY);
+                if (rawMeta) {
+                    const customMeta = JSON.parse(rawMeta);
+                    if (customMeta && typeof customMeta === 'object') {
+                        Object.keys(customMeta).forEach(k => {
+                            if (!BRAND_META[k]) {
+                                BRAND_META[k] = customMeta[k];
+                                if (!ALL_TAB_KEYS.includes(k)) {
+                                    ALL_TAB_KEYS.push(k);
+                                }
+                            }
+                        });
+                    }
+                }
+            } catch (e) {
+                console.warn('Failed to parse custom brands meta:', e);
+            }
+
             try {
                 const raw = localStorage.getItem(STORAGE_KEY);
                 if (raw) {
                     const parsed = JSON.parse(raw);
-                    if (parsed && ALL_TAB_KEYS.every(k => parsed[k] && Array.isArray(parsed[k].branches))) {
+                    if (parsed && typeof parsed === 'object') {
                         db = parsed;
+                        // Ensure every brand key exists
+                        ALL_TAB_KEYS.forEach(k => {
+                            if (!db[k] || !Array.isArray(db[k].branches)) {
+                                db[k] = getDefaultDatabase()[k] || { activeBranchId: `br_${k}_1`, branches: [{ id: `br_${k}_1`, name: 'สาขาหลัก', items: [] }] };
+                            }
+                        });
+                        renderBrandTabs();
                         return;
                     }
                 }
@@ -793,6 +854,107 @@
             }
             db = getDefaultDatabase();
             saveDatabase();
+            renderBrandTabs();
+        }
+
+        // Render top brand selector tabs + Add Brand button
+        function renderBrandTabs() {
+            const container = document.getElementById('brandTabsContainer');
+            if (!container) return;
+            container.innerHTML = '';
+
+            ALL_TAB_KEYS.forEach(key => {
+                const meta = BRAND_META[key];
+                if (!meta) return;
+                const brandObj = db[key];
+                const total = brandObj && brandObj.branches
+                    ? brandObj.branches.reduce((sum, br) => sum + (br.items ? br.items.length : 0), 0)
+                    : 0;
+                const isActive = key === currentBrand;
+
+                const btn = document.createElement('button');
+                btn.id = `tab-${key}`;
+                btn.onclick = () => switchBrand(key);
+                btn.className = isActive
+                    ? `brand-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap ${meta.activeTabClass}`
+                    : `brand-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 hover:bg-white/50 transition whitespace-nowrap`;
+
+                btn.innerHTML = `
+                    <span class="w-2.5 h-2.5 rounded-full ${meta.dot || 'bg-slate-500'}"></span>
+                    <span>${escapeHtml(meta.shortName)}</span>
+                    <span id="count-brand-${key}" class="px-1.5 py-0.5 text-[11px] rounded-full bg-white/80 text-slate-700 font-bold">${total}</span>
+                `;
+                container.appendChild(btn);
+            });
+
+            // Add Brand button at the end of tabs
+            const addBtn = document.createElement('button');
+            addBtn.onclick = openAddBrandModal;
+            addBtn.className = 'flex items-center gap-1.5 px-3 py-2 rounded-xl border border-dashed border-slate-300 hover:border-slate-500 hover:bg-white text-slate-600 hover:text-slate-900 text-xs sm:text-sm font-bold transition whitespace-nowrap shrink-0';
+            addBtn.title = 'เพิ่มแบรนด์ใหม่';
+            addBtn.innerHTML = `<i class="fa-solid fa-plus text-xs"></i><span>เพิ่มแบรนด์</span>`;
+            container.appendChild(addBtn);
+        }
+
+        // Add Brand Modal Controls
+        function openAddBrandModal() {
+            document.getElementById('newBrandTitleInput').value = '';
+            document.getElementById('newBrandShortInput').value = '';
+            document.getElementById('newBrandFirstBranchInput').value = 'สาขาหลัก / สาขาแรก';
+            document.getElementById('addBrandModal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('newBrandTitleInput').focus(), 50);
+        }
+
+        function closeAddBrandModal() {
+            document.getElementById('addBrandModal').classList.add('hidden');
+        }
+
+        function handleAddBrandSubmit(e) {
+            e.preventDefault();
+            const title = document.getElementById('newBrandTitleInput').value.trim();
+            const shortName = document.getElementById('newBrandShortInput').value.trim();
+            const firstBranchName = document.getElementById('newBrandFirstBranchInput').value.trim() || 'สาขาหลัก';
+            const colorKey = document.querySelector('input[name="newBrandColor"]:checked')?.value || 'emerald';
+            if (!title || !shortName) return;
+
+            const preset = BRAND_COLOR_PRESETS[colorKey] || BRAND_COLOR_PRESETS.emerald;
+            const brandKey = `brand_${Date.now()}`;
+            const firstBranchId = `br_${brandKey}_1`;
+
+            const newMeta = {
+                title,
+                shortName,
+                sectionLabel: "สาขา:",
+                addBtnText: "เพิ่มสาขา",
+                ...preset
+            };
+
+            // Update runtime meta & keys
+            BRAND_META[brandKey] = newMeta;
+            ALL_TAB_KEYS.push(brandKey);
+
+            // Persist custom brands meta
+            try {
+                const rawMeta = localStorage.getItem(CUSTOM_BRANDS_META_KEY);
+                const customMeta = rawMeta ? JSON.parse(rawMeta) : {};
+                customMeta[brandKey] = newMeta;
+                localStorage.setItem(CUSTOM_BRANDS_META_KEY, JSON.stringify(customMeta));
+            } catch (err) {
+                console.error('Error saving custom brand meta:', err);
+            }
+
+            // Initialize brand data in db
+            db[brandKey] = {
+                activeBranchId: firstBranchId,
+                branches: [
+                    { id: firstBranchId, name: firstBranchName, items: [] }
+                ]
+            };
+
+            saveDatabase();
+            closeAddBrandModal();
+            switchBrand(brandKey);
+            showToast(`เพิ่มแบรนด์ "${shortName}" เรียบร้อย`);
         }
 
         function saveDatabase() {
@@ -847,14 +1009,7 @@
             document.getElementById('addBranchBtnLabel').innerHTML = `<i class="fa-solid fa-plus"></i> ${meta.addBtnText}`;
 
             // Update Brand Tabs visual state
-            ALL_TAB_KEYS.forEach(key => {
-                const tabEl = document.getElementById(`tab-${key}`);
-                if (key === brandKey) {
-                    tabEl.className = `brand-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap ${BRAND_META[key].activeTabClass}`;
-                } else {
-                    tabEl.className = `brand-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 hover:bg-white/50 transition whitespace-nowrap`;
-                }
-            });
+            renderBrandTabs();
 
             renderBranchTabs();
             filterCategory(currentCategory);
