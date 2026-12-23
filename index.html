@@ -285,13 +285,17 @@
             <div>
                 <span class="font-semibold text-slate-700">Seki Group Procurement Dashboard</span> • ข้อมูลอ้างอิงจากไฟล์ Sumary PR.xlsx (บันทึกอัตโนมัติในเบราว์เซอร์)
             </div>
-            <div class="flex items-center gap-4">
-                <button onclick="confirmResetCurrentBrand()" class="text-amber-600 hover:text-amber-800 font-semibold transition flex items-center gap-1.5">
-                    <i class="fa-solid fa-rotate-left"></i> รีเซ็ตเฉพาะหมวดนี้
+            <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+                <button onclick="confirmClearCurrentBranch()" class="text-rose-600 hover:text-rose-800 font-semibold transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-broom"></i> ล้างข้อมูลทั้งหมด (ว่างเปล่า)
                 </button>
-                <span class="text-slate-300">|</span>
-                <button onclick="confirmResetAllBrands()" class="text-rose-600 hover:text-rose-800 font-semibold transition flex items-center gap-1.5">
-                    <i class="fa-solid fa-trash-arrow-up"></i> รีเซ็ตข้อมูลทั้งหมด (5 แท็บ)
+                <span class="text-slate-300 hidden sm:inline">|</span>
+                <button onclick="confirmResetCurrentBrand()" class="text-amber-600 hover:text-amber-800 font-semibold transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-rotate-left"></i> คืนค่าตั้งต้น (Sumary PR.xlsx)
+                </button>
+                <span class="text-slate-300 hidden sm:inline">|</span>
+                <button onclick="confirmResetAllBrands()" class="text-slate-600 hover:text-slate-900 font-semibold transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-trash-arrow-up"></i> คืนค่าตั้งต้นทั้งหมด (5 แท็บ)
                 </button>
             </div>
         </div>
@@ -1532,19 +1536,58 @@
         }
 
         // Reset Controls
-        function confirmResetCurrentBrand() {
-            const brandTitle = BRAND_META[currentBrand].title;
+        function confirmClearCurrentBranch() {
+            const branch = getActiveBranch();
+            if (!branch) return;
+
             openConfirmModal(
-                `รีเซ็ตข้อมูล ${brandTitle}`,
-                `ข้อมูลสาขาและรายการทั้งหมดของ ${brandTitle} จะถูกคืนค่ากลับไปเป็นข้อมูลเริ่มต้น คุณแน่ใจหรือไม่?`,
+                `ล้างข้อมูลทั้งหมดใน "${branch.name}"`,
+                `รายการอุปกรณ์ทั้งหมด (${branch.items.length} รายการ) ในสาขานี้จะถูกลบออกจนว่างเปล่า คุณแน่ใจหรือไม่?`,
                 () => {
-                    const defaults = getDefaultDatabase();
-                    db[currentBrand] = defaults[currentBrand];
+                    branch.items = [];
                     saveDatabase();
                     renderBranchTabs();
                     updateStats();
                     renderTable();
-                    showToast(`รีเซ็ตข้อมูล ${brandTitle} เรียบร้อย`);
+                    showToast(`ล้างข้อมูลใน "${branch.name}" จนว่างเปล่าแล้ว`);
+                }
+            );
+        }
+
+        function confirmResetCurrentBrand() {
+            const branch = getActiveBranch();
+            const brandTitle = BRAND_META[currentBrand].title;
+            if (!branch) return;
+
+            openConfirmModal(
+                `คืนค่าตั้งต้น (Sumary PR.xlsx) - ${branch.name}`,
+                `ระบบจะคืนค่ารายการอุปกรณ์ตั้งต้นจากไฟล์ Sumary PR.xlsx สำหรับ "${branch.name}" (${brandTitle}) คุณแน่ใจหรือไม่?`,
+                () => {
+                    const defaults = getDefaultDatabase();
+                    const defaultBranch = defaults[currentBrand]?.branches?.find(b => b.id === branch.id);
+                    if (defaultBranch) {
+                        branch.items = defaultBranch.items;
+                    } else {
+                        branch.items = [];
+                    }
+                    saveDatabase();
+                    renderBranchTabs();
+                    updateStats();
+                    renderTable();
+                    showToast(`คืนค่าตั้งต้นสำหรับ "${branch.name}" เรียบร้อย`);
+                }
+            );
+        }
+
+        function confirmResetAllBrands() {
+            openConfirmModal(
+                'คืนค่าตั้งต้นทั้งหมด (ทั้ง 5 แท็บ)',
+                'ข้อมูลทั้งหมดของ Hand Roll, Tonkatsu, Roka, Sushi Seki และ HQ จะถูกคืนค่ากลับเป็นข้อมูลเริ่มต้นจาก Sumary PR.xlsx คุณแน่ใจหรือไม่?',
+                () => {
+                    db = getDefaultDatabase();
+                    saveDatabase();
+                    switchBrand(currentBrand);
+                    showToast('คืนค่าตั้งต้นทั้งหมดเรียบร้อย');
                 }
             );
         }
