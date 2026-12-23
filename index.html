@@ -1,0 +1,2026 @@
+<!DOCTYPE html>
+<html lang="th" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Equipment & Procurement Dashboard - Seki Group</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Sarabun -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Sarabun', sans-serif;
+        }
+        /* Custom scrollbar for smooth horizontal scrolling on tables */
+        .custom-scrollbar::-webkit-scrollbar {
+            height: 8px;
+            width: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        /* Clean select appearance for badges */
+        .badge-select {
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 0.55rem center;
+            background-size: 0.85em;
+            padding-right: 1.75rem !important;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Top Brand Navigation Bar -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs">
+        <div class="max-w-[1540px] mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between py-3.5 gap-3">
+                <!-- App Logo & Active Brand Title -->
+                <div class="flex items-center gap-3">
+                    <div id="brandLogoBox" class="w-11 h-11 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shadow-sm transition-colors shrink-0">
+                        <i class="fa-solid fa-boxes-stacked text-lg"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <h1 id="headerBrandTitle" class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">Seki Hand Roll & Shamen</h1>
+                            <span id="headerBrandBadge" class="px-2.5 py-0.5 text-xs font-bold rounded-full border bg-emerald-50 text-emerald-700 border-emerald-200">
+                                Equipment & PR Status
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-500">ระบบติดตามสถานะจัดซื้อ อุปกรณ์สาขา และกำหนดส่งมอบ (Seki Group)</p>
+                    </div>
+                </div>
+
+                <!-- 5 Brand / HQ Selector Tabs -->
+                <div class="flex items-center gap-1.5 bg-slate-100 p-1.5 rounded-2xl overflow-x-auto custom-scrollbar" id="brandTabsContainer">
+                    <button onclick="switchBrand('handroll')" id="tab-handroll" class="brand-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                        <span>Hand Roll</span>
+                        <span id="count-brand-handroll" class="px-1.5 py-0.5 text-[11px] rounded-full bg-white/80 text-slate-700 font-bold">0</span>
+                    </button>
+                    <button onclick="switchBrand('tonkatsu')" id="tab-tonkatsu" class="brand-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap">
+                        <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+                        <span>Tonkatsu</span>
+                        <span id="count-brand-tonkatsu" class="px-1.5 py-0.5 text-[11px] rounded-full bg-white/80 text-slate-700 font-bold">0</span>
+                    </button>
+                    <button onclick="switchBrand('roka')" id="tab-roka" class="brand-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap">
+                        <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+                        <span>Roka</span>
+                        <span id="count-brand-roka" class="px-1.5 py-0.5 text-[11px] rounded-full bg-white/80 text-slate-700 font-bold">0</span>
+                    </button>
+                    <button onclick="switchBrand('seki')" id="tab-seki" class="brand-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap">
+                        <span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>
+                        <span>Sushi Seki</span>
+                        <span id="count-brand-seki" class="px-1.5 py-0.5 text-[11px] rounded-full bg-white/80 text-slate-700 font-bold">0</span>
+                    </button>
+                    <button onclick="switchBrand('hq')" id="tab-hq" class="brand-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap">
+                        <span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
+                        <span>HQ / สำนักงานใหญ่</span>
+                        <span id="count-brand-hq" class="px-1.5 py-0.5 text-[11px] rounded-full bg-white/80 text-slate-700 font-bold">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-[1540px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-5">
+
+        <!-- Branch / Department Management Bar -->
+        <section class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                <div class="flex items-center gap-2 flex-wrap">
+                    <span id="branchSectionLabel" class="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5 mr-1">
+                        <i class="fa-solid fa-store text-slate-500"></i> สาขา:
+                    </span>
+                    <!-- Dynamic Branch Tabs -->
+                    <div id="branchTabsList" class="flex items-center gap-2 flex-wrap"></div>
+
+                    <!-- Add Branch Button -->
+                    <button onclick="openAddBranchModal()" id="addBranchBtnLabel" class="px-3 py-1.5 rounded-xl border border-dashed border-slate-300 hover:border-slate-500 hover:bg-slate-50 text-slate-600 text-xs font-bold transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-plus"></i> เพิ่มสาขา
+                    </button>
+                </div>
+
+                <!-- Branch Actions (Rename / Delete / Export CSV) -->
+                <div class="flex items-center gap-2 flex-wrap shrink-0">
+                    <button onclick="openRenameBranchModal()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition flex items-center gap-1.5" title="แก้ไขชื่อสาขาปัจจุบัน">
+                        <i class="fa-solid fa-pen-to-square"></i> เปลี่ยนชื่อ
+                    </button>
+                    <button onclick="confirmDeleteBranch()" id="deleteBranchBtn" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-semibold transition flex items-center gap-1.5" title="ลบสาขาปัจจุบัน">
+                        <i class="fa-solid fa-trash-can"></i> ลบสาขา
+                    </button>
+                    <button onclick="exportCurrentBranchCSV()" class="px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-xs">
+                        <i class="fa-solid fa-file-csv"></i> Export CSV
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5 Real-time Summary Cards -->
+        <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
+            <!-- Total Items -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs flex items-center justify-between">
+                <div>
+                    <p class="text-xs font-semibold text-slate-500">รายการทั้งหมด</p>
+                    <p id="statTotal" class="text-2xl font-bold text-slate-800 mt-1">0</p>
+                </div>
+                <div class="w-10 h-10 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center">
+                    <i class="fa-solid fa-list-check text-base"></i>
+                </div>
+            </div>
+
+            <!-- Received -->
+            <div class="bg-white rounded-2xl border border-emerald-100 p-4 shadow-xs flex items-center justify-between">
+                <div>
+                    <p class="text-xs font-semibold text-emerald-700">ได้รับแล้ว</p>
+                    <p id="statReceived" class="text-2xl font-bold text-emerald-600 mt-1">0</p>
+                </div>
+                <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                    <i class="fa-solid fa-circle-check text-base"></i>
+                </div>
+            </div>
+
+            <!-- Shipping -->
+            <div class="bg-white rounded-2xl border border-amber-100 p-4 shadow-xs flex items-center justify-between">
+                <div>
+                    <p class="text-xs font-semibold text-amber-700">กำลังจัดส่ง</p>
+                    <p id="statShipping" class="text-2xl font-bold text-amber-600 mt-1">0</p>
+                </div>
+                <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+                    <i class="fa-solid fa-truck-fast text-base"></i>
+                </div>
+            </div>
+
+            <!-- Pending -->
+            <div class="bg-white rounded-2xl border border-sky-100 p-4 shadow-xs flex items-center justify-between">
+                <div>
+                    <p class="text-xs font-semibold text-sky-700">รอดำเนินการ</p>
+                    <p id="statPending" class="text-2xl font-bold text-sky-600 mt-1">0</p>
+                </div>
+                <div class="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center">
+                    <i class="fa-solid fa-clock text-base"></i>
+                </div>
+            </div>
+
+            <!-- Overdue / Cancelled -->
+            <div class="bg-white rounded-2xl border border-rose-100 p-4 shadow-xs flex items-center justify-between col-span-2 sm:col-span-1">
+                <div>
+                    <p class="text-xs font-semibold text-rose-700">เลยกำหนด / ยกเลิก</p>
+                    <div class="flex items-baseline gap-2 mt-1">
+                        <p id="statOverdue" class="text-2xl font-bold text-rose-600">0</p>
+                        <span class="text-xs text-slate-400 font-semibold">/ ยกเลิก <span id="statCancelled">0</span></span>
+                    </div>
+                </div>
+                <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center">
+                    <i class="fa-solid fa-calendar-xmark text-base"></i>
+                </div>
+            </div>
+        </section>
+
+        <!-- Search, Category Filter & Actions Bar -->
+        <section class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs space-y-3">
+            <div class="flex flex-col xl:flex-row items-stretch xl:items-center justify-between gap-3">
+                <!-- Search Input -->
+                <div class="relative flex-1 max-w-md">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                    <input type="text" id="searchInput" placeholder="ค้นหารายการอุปกรณ์, เลข PR, Vender หรือหมายเหตุ..."
+                        class="w-full pl-9 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-slate-400 focus:bg-white transition">
+                </div>
+
+                <!-- Category Filter Pills -->
+                <div class="flex flex-wrap items-center gap-1.5">
+                    <button onclick="filterCategory('ALL')" class="category-btn px-3 py-1.5 text-xs font-bold rounded-xl transition" data-category="ALL">ทั้งหมด</button>
+                    <button onclick="filterCategory('Hardware')" class="category-btn px-3 py-1.5 text-xs font-semibold rounded-xl transition" data-category="Hardware">Hardware</button>
+                    <button onclick="filterCategory('Software & License')" class="category-btn px-3 py-1.5 text-xs font-semibold rounded-xl transition" data-category="Software & License">Software & License</button>
+                    <button onclick="filterCategory('Internet & Network')" class="category-btn px-3 py-1.5 text-xs font-semibold rounded-xl transition" data-category="Internet & Network">Internet & Network</button>
+                    <button onclick="filterCategory('ระบบ CCTV')" class="category-btn px-3 py-1.5 text-xs font-semibold rounded-xl transition" data-category="ระบบ CCTV">ระบบ CCTV</button>
+                </div>
+
+                <!-- Status Dropdown Filter & Add Item Button -->
+                <div class="flex items-center gap-2 justify-end">
+                    <select id="statusFilterSelect" onchange="filterStatus(this.value)" class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-400">
+                        <option value="ALL">สถานะ: ทั้งหมด</option>
+                        <option value="OVERDUE">เลยกำหนดส่ง (Overdue)</option>
+                        <option value="รอดำเนินการ">รอดำเนินการ</option>
+                        <option value="กำลังจัดส่ง">กำลังจัดส่ง</option>
+                        <option value="ได้รับแล้ว">ได้รับแล้ว</option>
+                        <option value="ยกเลิก">ยกเลิก</option>
+                    </select>
+
+                    <button onclick="openAiUploadModal()" class="px-3.5 py-2 bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white text-xs font-bold rounded-xl shadow-xs transition flex items-center gap-1.5 whitespace-nowrap">
+                        <i class="fa-solid fa-wand-magic-sparkles text-amber-300"></i> อัปโหลดเอกสาร (AI ดึงข้อมูล)
+                    </button>
+
+                    <button onclick="openAddItemModal()" id="addItemBtn" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl shadow-xs transition flex items-center gap-1.5 whitespace-nowrap">
+                        <i class="fa-solid fa-plus"></i> เพิ่มรายการใหม่
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Editable Data Table -->
+        <section class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+            <div class="overflow-x-auto custom-scrollbar">
+                <table class="w-full text-left border-collapse min-w-[1280px]">
+                    <thead>
+                        <tr class="bg-slate-800 text-white text-xs uppercase tracking-wider">
+                            <th class="py-3.5 px-4 font-semibold w-[25%]">รายการอุปกรณ์ / ระบบ</th>
+                            <th class="py-3.5 px-2 font-semibold text-center w-[6%]">จำนวน</th>
+                            <th class="py-3.5 px-2 font-semibold text-center w-[9%]">ขอใบเสนอราคา</th>
+                            <th class="py-3.5 px-2 font-semibold text-center w-[9%]">เปิด PR</th>
+                            <th class="py-3.5 px-2 font-semibold text-center w-[10%]">วันที่</th>
+                            <th class="py-3.5 px-2 font-semibold text-center w-[11%]">Due Date</th>
+                            <th class="py-3.5 px-2 font-semibold text-center w-[10%]">สถานะ</th>
+                            <th class="py-3.5 px-2 font-semibold w-[8%]">Vender</th>
+                            <th class="py-3.5 px-2 font-semibold w-[9%]">หมายเหตุ</th>
+                            <th class="py-3.5 px-2 font-semibold text-center w-[3%]">ลบ</th>
+                        </tr>
+                    </thead>
+                    <tbody id="equipmentTableBody" class="divide-y divide-slate-100 text-xs sm:text-sm">
+                        <!-- Rendered dynamically via JS -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Empty Search / No Items State -->
+            <div id="emptyState" class="hidden py-14 px-4 text-center">
+                <div class="w-14 h-14 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+                    <i class="fa-solid fa-box-open text-2xl"></i>
+                </div>
+                <h3 id="emptyStateTitle" class="text-sm font-bold text-slate-700">ยังไม่มีรายการอุปกรณ์ในสาขานี้</h3>
+                <p id="emptyStateDesc" class="text-xs text-slate-500 mt-1 max-w-md mx-auto">คุณสามารถกดปุ่มด้านล่างเพื่อโหลดรายการอุปกรณ์มาตรฐานเปิดสาขา (18 รายการ) หรือเพิ่มรายการ PR ใหม่ด้วยตนเอง</p>
+                <div id="emptyStateQuickActions" class="mt-4 flex flex-wrap items-center justify-center gap-2.5">
+                    <button onclick="loadStandardTemplateToCurrentBranch()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold shadow-xs transition flex items-center gap-2">
+                        <i class="fa-solid fa-wand-magic-sparkles text-amber-300"></i> + โหลดรายการอุปกรณ์มาตรฐานเปิดสาขา (18 รายการ)
+                    </button>
+                    <button onclick="openAddItemModal()" class="px-4 py-2 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-bold transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-plus"></i> เพิ่มรายการ PR เอง
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer with Reset Controls -->
+    <footer class="bg-white border-t border-slate-200 py-4 mt-8">
+        <div class="max-w-[1540px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+            <div>
+                <span class="font-semibold text-slate-700">Seki Group Procurement Dashboard</span> • ข้อมูลอ้างอิงจากไฟล์ Sumary PR.xlsx (บันทึกอัตโนมัติในเบราว์เซอร์)
+            </div>
+            <div class="flex items-center gap-4">
+                <button onclick="confirmResetCurrentBrand()" class="text-amber-600 hover:text-amber-800 font-semibold transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-rotate-left"></i> รีเซ็ตเฉพาะหมวดนี้
+                </button>
+                <span class="text-slate-300">|</span>
+                <button onclick="confirmResetAllBrands()" class="text-rose-600 hover:text-rose-800 font-semibold transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-trash-arrow-up"></i> รีเซ็ตข้อมูลทั้งหมด (5 แท็บ)
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal 1: Add New Equipment Item -->
+    <div id="addItemModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full shadow-xl border border-slate-200 overflow-hidden">
+            <div class="px-5 py-4 bg-slate-800 text-white flex items-center justify-between">
+                <h3 class="text-sm font-bold flex items-center gap-2">
+                    <i class="fa-solid fa-plus-circle text-emerald-400"></i> เพิ่มรายการอุปกรณ์ / PR ใหม่
+                </h3>
+                <button onclick="closeAddItemModal()" class="text-slate-400 hover:text-white transition">
+                    <i class="fa-solid fa-xmark text-base"></i>
+                </button>
+            </div>
+            <form onsubmit="handleAddItemSubmit(event)" class="p-5 space-y-4 text-xs sm:text-sm">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div class="sm:col-span-2">
+                        <label class="block font-bold text-slate-700 mb-1">หมวดหมู่ <span class="text-rose-500">*</span></label>
+                        <select id="newItemCategory" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-slate-400">
+                            <option value="Hardware">Hardware</option>
+                            <option value="Software & License">Software & License</option>
+                            <option value="Internet & Network">Internet & Network</option>
+                            <option value="ระบบ CCTV">ระบบ CCTV</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">จำนวน <span class="text-rose-500">*</span></label>
+                        <input type="number" id="newItemQty" min="1" value="1" required
+                            class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-slate-400">
+                    </div>
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">ชื่อรายการอุปกรณ์ / รายละเอียด PR <span class="text-rose-500">*</span></label>
+                    <input type="text" id="newItemName" required placeholder="เช่น เครื่องพิมพ์ใบเสร็จ Epson TM-T82X (PR-07)"
+                        class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-slate-400">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">วันที่ (Request Date)</label>
+                        <input type="date" id="newItemDate"
+                            class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-slate-400">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Due Date (กำหนดส่งมอบ)</label>
+                        <input type="date" id="newItemDueDate"
+                            class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-slate-400">
+                    </div>
+                </div>
+                <div class="grid grid-cols-3 gap-3">
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">ขอใบเสนอราคา</label>
+                        <select id="newItemQuotation" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl">
+                            <option value="true">TRUE</option>
+                            <option value="false">FALSE</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">เปิด PR</label>
+                        <select id="newItemPr" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl">
+                            <option value="true">TRUE</option>
+                            <option value="false">FALSE</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">สถานะ</label>
+                        <select id="newItemStatus" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl">
+                            <option value="รอดำเนินการ">รอดำเนินการ</option>
+                            <option value="กำลังจัดส่ง">กำลังจัดส่ง</option>
+                            <option value="ได้รับแล้ว">ได้รับแล้ว</option>
+                            <option value="ยกเลิก">ยกเลิก</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Vender</label>
+                        <input type="text" id="newItemVendor" placeholder="ชื่อผู้ขาย / บริษัท"
+                            class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-slate-400">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">หมายเหตุ</label>
+                        <input type="text" id="newItemNote" placeholder="รายละเอียดเพิ่มเติม"
+                            class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-slate-400">
+                    </div>
+                </div>
+                <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
+                    <button type="button" onclick="closeAddItemModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold transition">ยกเลิก</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow-xs transition">บันทึกรายการ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal 2: Add New Branch / Department -->
+    <div id="addBranchModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full shadow-xl border border-slate-200 overflow-hidden">
+            <div class="px-5 py-4 bg-slate-800 text-white flex items-center justify-between">
+                <h3 class="text-sm font-bold flex items-center gap-2">
+                    <i class="fa-solid fa-store text-sky-400"></i> เพิ่มสาขา/ส่วนงานใน <span id="modalBrandLabel" class="underline"></span>
+                </h3>
+                <button onclick="closeAddBranchModal()" class="text-slate-400 hover:text-white transition">
+                    <i class="fa-solid fa-xmark text-base"></i>
+                </button>
+            </div>
+            <form onsubmit="handleAddBranchSubmit(event)" class="p-5 space-y-4 text-xs sm:text-sm">
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">ชื่อสาขา / ชื่อส่วนงาน <span class="text-rose-500">*</span></label>
+                    <input type="text" id="newBranchNameInput" required placeholder="เช่น สาขา One Bangkok, ฝ่ายบัญชี / การเงิน"
+                        class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-slate-400">
+                </div>
+                <div class="space-y-2">
+                    <label class="block font-bold text-slate-700">รูปแบบข้อมูลเริ่มต้น</label>
+                    <label class="flex items-start gap-2.5 p-3 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer hover:bg-slate-100 transition">
+                        <input type="radio" name="branchInitMode" value="empty" checked class="mt-0.5">
+                        <div>
+                            <p class="font-bold text-slate-800">เริ่มจากตารางเปล่า (0 รายการ)</p>
+                            <p class="text-xs text-slate-500">เหมาะสำหรับเพิ่มรายการ PR เฉพาะเจาะจงทีละรายการ</p>
+                        </div>
+                    </label>
+                    <label class="flex items-start gap-2.5 p-3 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer hover:bg-slate-100 transition">
+                        <input type="radio" name="branchInitMode" value="template" class="mt-0.5">
+                        <div>
+                            <p class="font-bold text-slate-800">ดึงชุดอุปกรณ์มาตรฐานเปิดสาขาใหม่ (18 รายการ)</p>
+                            <p class="text-xs text-slate-500">ประกอบด้วย POS, Tablet, Printer, Network, Software และ CCTV ครบชุด</p>
+                        </div>
+                    </label>
+                </div>
+                <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
+                    <button type="button" onclick="closeAddBranchModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold transition">ยกเลิก</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold shadow-xs transition">สร้างรายการ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal 3: Rename Branch -->
+    <div id="renameBranchModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full shadow-xl border border-slate-200 overflow-hidden">
+            <div class="px-5 py-4 bg-slate-800 text-white flex items-center justify-between">
+                <h3 class="text-sm font-bold flex items-center gap-2">
+                    <i class="fa-solid fa-pen-to-square text-amber-400"></i> เปลี่ยนชื่อสาขา / ส่วนงาน
+                </h3>
+                <button onclick="closeRenameBranchModal()" class="text-slate-400 hover:text-white transition">
+                    <i class="fa-solid fa-xmark text-base"></i>
+                </button>
+            </div>
+            <form onsubmit="handleRenameBranchSubmit(event)" class="p-5 space-y-4 text-xs sm:text-sm">
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">ชื่อใหม่ <span class="text-rose-500">*</span></label>
+                    <input type="text" id="renameBranchInput" required
+                        class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-slate-400">
+                </div>
+                <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
+                    <button type="button" onclick="closeRenameBranchModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold transition">ยกเลิก</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold shadow-xs transition">บันทึกชื่อใหม่</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal 4: Custom Confirmation Dialog -->
+    <div id="confirmModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full shadow-xl border border-slate-200 overflow-hidden p-5 space-y-4">
+            <div class="flex items-start gap-3">
+                <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-triangle-exclamation text-lg"></i>
+                </div>
+                <div>
+                    <h3 id="confirmModalTitle" class="text-sm font-bold text-slate-900">ยืนยันการทำรายการ</h3>
+                    <p id="confirmModalMessage" class="text-xs text-slate-600 mt-1 leading-relaxed">คุณแน่ใจหรือไม่?</p>
+                </div>
+            </div>
+            <div class="flex items-center justify-end gap-2 pt-2">
+                <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">ยกเลิก</button>
+                <button id="confirmModalActionBtn" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-xs transition">ยืนยัน</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 5: Gemini AI Document Upload & Preview Modal -->
+    <div id="aiUploadModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-5xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+            <!-- Modal Header -->
+            <div class="px-6 py-4 bg-gradient-to-r from-indigo-700 via-violet-700 to-purple-700 text-white flex items-center justify-between shrink-0">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center">
+                        <i class="fa-solid fa-wand-magic-sparkles text-amber-300 text-base"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-sm sm:text-base font-bold flex items-center gap-2">
+                            อัปโหลดเอกสารให้ Gemini AI อ่านข้อมูลอัตโนมัติ
+                        </h3>
+                        <p class="text-xs text-indigo-100">รองรับไฟล์ PDF, JPG, PNG, WEBP (ใบเสนอราคา Quotation, PR, PO, Invoice) • นำเข้าสู่: <span id="aiTargetBranchLabel" class="font-bold underline text-white"></span></p>
+                    </div>
+                </div>
+                <button onclick="closeAiUploadModal()" class="text-white/70 hover:text-white transition p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-6 overflow-y-auto custom-scrollbar space-y-5 flex-1">
+                <!-- Drag & Drop Upload Zone -->
+                <div id="aiDropZone"
+                    ondragover="handleAiDragOver(event)"
+                    ondragleave="handleAiDragLeave(event)"
+                    ondrop="handleAiDrop(event)"
+                    onclick="document.getElementById('aiFileInput').click()"
+                    class="border-2 border-dashed border-indigo-300 hover:border-indigo-500 bg-indigo-50/40 hover:bg-indigo-50/80 rounded-2xl p-6 text-center cursor-pointer transition group">
+                    <input type="file" id="aiFileInput" accept="application/pdf,image/png,image/jpeg,image/webp" class="hidden" onchange="handleAiFileSelect(event)">
+                    <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-600 group-hover:scale-105 transition flex items-center justify-center mx-auto mb-3">
+                        <i class="fa-solid fa-cloud-arrow-up text-xl"></i>
+                    </div>
+                    <p class="text-sm font-bold text-slate-800">คลิกเลือกไฟล์ หรือลากไฟล์เอกสารมาวางที่นี่</p>
+                    <p class="text-xs text-slate-500 mt-1">รองรับ PDF และรูปภาพใบเสนอราคา / ใบขอซื้อ / ใบส่งของ (ขนาดไม่เกิน 15MB)</p>
+                    <div id="aiSelectedFileBadge" class="hidden mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white border border-indigo-200 text-xs font-bold text-indigo-700 shadow-2xs">
+                        <i class="fa-solid fa-file-lines"></i>
+                        <span id="aiSelectedFileName">document.pdf</span>
+                    </div>
+                </div>
+
+                <!-- Optional API Key Override (Collapsed by default, auto-uses Canvas runtime key when empty) -->
+                <details class="bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs">
+                    <summary class="font-semibold text-slate-600 cursor-pointer select-none flex items-center justify-between">
+                        <span><i class="fa-solid fa-key text-slate-400 mr-1.5"></i> ตั้งค่า Gemini API Key (สำหรับกรณีนำไฟล์ไปรันนอกระบบ / โฮสติ้งภายนอก)</span>
+                        <span class="text-[11px] text-slate-400">คลิกเพื่อเปิด/ซ่อน</span>
+                    </summary>
+                    <div class="mt-2.5 pt-2.5 border-t border-slate-200 flex flex-col sm:flex-row gap-2">
+                        <input type="password" id="customGeminiApiKey" placeholder="วาง Gemini API Key ที่นี่ (เว้นว่างไว้หากรันบนระบบนี้)"
+                            onchange="saveCustomApiKey(this.value)"
+                            class="flex-1 px-3 py-1.5 bg-white border border-slate-300 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-indigo-400">
+                        <button type="button" onclick="clearCustomApiKey()" class="px-3 py-1.5 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-lg font-semibold transition">ล้างคีย์</button>
+                    </div>
+                </details>
+
+                <!-- Loading Spinner -->
+                <div id="aiLoadingState" class="hidden py-10 text-center space-y-3 bg-slate-50 rounded-2xl border border-slate-200">
+                    <div class="inline-block w-10 h-10 border-4 border-indigo-200 border-t-indigo-600 rounded-full animate-spin"></div>
+                    <div>
+                        <p class="text-sm font-bold text-indigo-800">Gemini AI กำลังอ่านและวิเคราะห์เอกสาร...</p>
+                        <p class="text-xs text-slate-500 mt-0.5">กำลังสกัดรายการอุปกรณ์ จำนวน วันที่ Due Date และชื่อ Vender อัตโนมัติ</p>
+                    </div>
+                </div>
+
+                <!-- Error Box -->
+                <div id="aiErrorBox" class="hidden p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-start gap-3">
+                    <i class="fa-solid fa-circle-exclamation text-rose-600 text-base mt-0.5"></i>
+                    <div class="flex-1">
+                        <p class="font-bold">ไม่สามารถวิเคราะห์เอกสารได้</p>
+                        <p id="aiErrorMessage" class="mt-0.5 leading-relaxed"></p>
+                    </div>
+                </div>
+
+                <!-- Extracted Preview & Edit Table -->
+                <div id="aiPreviewSection" class="hidden space-y-3">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-emerald-50 border border-emerald-200 px-4 py-3 rounded-xl">
+                        <div class="flex items-center gap-2 text-emerald-800 text-xs font-bold">
+                            <i class="fa-solid fa-circle-check text-emerald-600 text-base"></i>
+                            <span>AI ดึงข้อมูลสำเร็จ พบทั้งหมด <span id="aiExtractedCount" class="underline">0</span> รายการ (สามารถแก้ไขรายละเอียดก่อนนำเข้าตารางได้ทันที)</span>
+                        </div>
+                        <button type="button" onclick="addEmptyAiPreviewRow()" class="px-3 py-1 bg-white hover:bg-emerald-100 text-emerald-700 border border-emerald-300 rounded-lg text-xs font-bold transition self-start sm:self-auto">
+                            + เพิ่มแถว
+                        </button>
+                    </div>
+
+                    <div class="overflow-x-auto custom-scrollbar border border-slate-200 rounded-xl">
+                        <table class="w-full text-left border-collapse min-w-[1050px] text-xs">
+                            <thead>
+                                <tr class="bg-slate-100 text-slate-700 border-b border-slate-200 font-bold">
+                                    <th class="py-2.5 px-3 w-[15%]">หมวดหมู่</th>
+                                    <th class="py-2.5 px-3 w-[25%]">รายการอุปกรณ์ / รายละเอียด</th>
+                                    <th class="py-2.5 px-2 text-center w-[7%]">จำนวน</th>
+                                    <th class="py-2.5 px-2 text-center w-[8%]">ขอใบเสนอฯ</th>
+                                    <th class="py-2.5 px-2 text-center w-[8%]">เปิด PR</th>
+                                    <th class="py-2.5 px-2 text-center w-[10%]">วันที่</th>
+                                    <th class="py-2.5 px-2 text-center w-[10%]">Due Date</th>
+                                    <th class="py-2.5 px-2 w-[9%]">Vender</th>
+                                    <th class="py-2.5 px-2 w-[8%]">หมายเหตุ</th>
+                                    <th class="py-2.5 px-2 text-center w-[4%]">ลบ</th>
+                                </tr>
+                            </thead>
+                            <tbody id="aiPreviewTableBody" class="divide-y divide-slate-100 bg-white">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-3 shrink-0">
+                <span class="text-xs text-slate-500 hidden sm:inline">
+                    <i class="fa-solid fa-shield-halved text-indigo-500 mr-1"></i> ข้อมูลจะถูกเพิ่มต่อท้ายในสาขาที่เลือกปัจจุบัน
+                </span>
+                <div class="flex items-center gap-2 ml-auto">
+                    <button type="button" onclick="closeAiUploadModal()" class="px-4 py-2 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs font-semibold transition">ปิดหน้าต่าง</button>
+                    <button type="button" id="aiConfirmImportBtn" onclick="confirmImportAiItems()" disabled
+                        class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs font-bold shadow-xs transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-file-import"></i> ยืนยันนำเข้าตาราง
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toastNotification" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 text-white px-4 py-2.5 rounded-xl shadow-lg flex items-center gap-2.5 text-xs font-semibold">
+            <i class="fa-solid fa-circle-check text-emerald-400 text-sm"></i>
+            <span id="toastMessage">บันทึกข้อมูลเรียบร้อย</span>
+        </div>
+    </div>
+
+    <script>
+        // Storage Key เวอร์ชันใหม่ (v4) รองรับคอลัมน์ Due Date และข้อมูล 5 แท็บครบถ้วน
+        const STORAGE_KEY = 'seki_group_pr_dashboard_v4_due_date';
+
+        // ชุดอุปกรณ์มาตรฐานเปิดสาขา (18 รายการ) สำหรับกดโหลดในสาขาที่ว่างอยู่
+        const STANDARD_BRANCH_TEMPLATE = [
+            // Hardware (10 รายการ)
+            { category: "Hardware", name: "เครื่องคีย์ขาย ( POS - POSIFLEX )", qty: 1, quotation: true, pr: true, date: "", dueDate: "", status: "รอดำเนินการ", vendor: "-", note: "" },
+            { category: "Hardware", name: "เครื่องอ่านบาร์โค้ด ( 1D2D Honeywell )", qty: 1, quotation: true, pr: true, date: "", dueDate: "", status: "รอดำเนินการ", vendor: "-", note: "" },
+            { category: "Hardware", name: "ลิ้นชักเก็บเงิน ( Cash Drawers )", qty: 1, quotation: true, pr: true, date: "", dueDate: "", status: "รอดำเนินการ", vendor: "-", note: "" },
+            { category: "Hardware", name: "เครื่อง ( Tablet ) Galaxy S10 ( Tab S10 FE GY 10.9\" wifi )", qty: 3, quotation: true, pr: true, date: "", dueDate: "", status: "รอดำเนินการ", vendor: "-", note: "" },
+            { category: "Hardware", name: "เครื่องพิมพ์บิล ( Printer Thermal Receipt ) Epson TM88VII", qty: 5, quotation: true, pr: true, date: "", dueDate: "", status: "รอดำเนินการ", vendor: "-", note: "" },
+            { category: "Hardware", name: "เครื่องปริ้น A4 ( BROTHER DCP-T530W )", qty: 1, quotation: true, pr: true, date: "", dueDate: "", status: "รอดำเนินการ", vendor: "-", note: "" },
+            { category: "Hardware", name: "มือถือสาขา ( Samsung Galaxy 6+128GB พร้อม Sim รายเดือน )", qty: 1, quotation: true, pr: true, date: "", dueDate: "", status: "รอดำเนินการ", vendor: "-", note: "" },
+            { category: "Hardware", name: "Notebook", qty: 1, quotation: true, pr: true, date: "", dueDate: "", status: "รอดำเนินการ", vendor: "-", note: "" },
+            { category: "Hardware", name: "TP-link Gigabit Switching 16 Port POE", qty: 1, quotation: true, pr: true, date: "", dueDate: "", status: "รอดำเนินการ", vendor: "-", note: "" },
+            { category: "Hardware", name: "คีย์บอร์ด + เมาส์ 2IN1 USB LOGITECH MK200 BLACK", qty: 1, quotation: true, pr: true, date: "", dueDate: "", status: "รอดำเนินการ", vendor: "-", note: "" },
+            // Software & License (2 รายการ)
+            { category: "Software & License", name: "pRoMiSe Restaurant New Version (ค่าเชื่อมข้อมูล HQ)", qty: 1, quotation: false, pr: false, date: "", dueDate: "", status: "รอดำเนินการ", vendor: "-", note: "" },
+            { category: "Software & License", name: "Microsoft 365 Business Basic", qty: 1, quotation: true, pr: false, date: "", dueDate: "", status: "รอดำเนินการ", vendor: "-", note: "" },
+            // Internet & Network (3 รายการ)
+            { category: "Internet & Network", name: "Internet SIM + SIM (ต่อ 1 เดือน)", qty: 1, quotation: true, pr: true, date: "", dueDate: "", status: "รอดำเนินการ", vendor: "-", note: "" },
+            { category: "Internet & Network", name: "Internet Fiber (ค่าเดินสายภายในอาคาร)", qty: 1, quotation: true, pr: true, date: "", dueDate: "", status: "รอดำเนินการ", vendor: "-", note: "" },
+            { category: "Internet & Network", name: "Access Point TP-Link Omada (EAP653)", qty: 1, quotation: true, pr: true, date: "", dueDate: "", status: "รอดำเนินการ", vendor: "-", note: "" },
+            // ระบบ CCTV (3 รายการ)
+            { category: "ระบบ CCTV", name: "NVR 1 เครื่อง", qty: 1, quotation: true, pr: true, date: "", dueDate: "", status: "รอดำเนินการ", vendor: "-", note: "" },
+            { category: "ระบบ CCTV", name: "HDD รองรับการบันทึก 30 วัน", qty: 1, quotation: true, pr: true, date: "", dueDate: "", status: "รอดำเนินการ", vendor: "-", note: "" },
+            { category: "ระบบ CCTV", name: "กล้อง IP Camera", qty: 8, quotation: true, pr: true, date: "", dueDate: "", status: "รอดำเนินการ", vendor: "-", note: "" }
+        ];
+
+        // ข้อมูลตั้งต้นแยก 5 แท็บหลักอิสระ พร้อมครบ 18 สาขา/ส่วนงาน และ Request Date + Due Date จาก Sumary PR.xlsx
+        function getDefaultDatabase() {
+            return {
+                handroll: {
+                    activeBranchId: 'br_hr_t21',
+                    branches: [
+                        {
+                            id: 'br_hr_t21',
+                            name: 'สาขา Terminal 21 Asok',
+                            items: [
+                                {
+                                    id: 101,
+                                    category: "Hardware",
+                                    name: "UPS (เครื่องสำรองไฟฟ้า) SYNDOME ECO II-1200-LCD (1200VA/720WATT) (PR-04)",
+                                    qty: 1,
+                                    quotation: true,
+                                    pr: true,
+                                    date: "2026-11-24",
+                                    dueDate: "2026-11-27",
+                                    status: "รอดำเนินการ",
+                                    vendor: "-",
+                                    note: "สำหรับร้าน Mini Handroll สาขา Terminal 21 Asok (กำลังดำเนินการเปิด PR)"
+                                }
+                            ]
+                        },
+                        {
+                            id: 'br_hr_emsphere',
+                            name: 'สาขา Emsphere ชั้น G',
+                            items: []
+                        },
+                        {
+                            id: 'br_hr_promenade',
+                            name: 'สาขา The Promenade ชั้น 2',
+                            items: []
+                        },
+                        {
+                            id: 'br_hr_ladprao',
+                            name: 'สาขา Central Ladprao ชั้น 4 (Shamen)',
+                            items: []
+                        }
+                    ]
+                },
+                tonkatsu: {
+                    activeBranchId: 'br_tk_emq',
+                    branches: [
+                        {
+                            id: 'br_tk_emq',
+                            name: 'สาขา Emquatier',
+                            items: [
+                                {
+                                    id: 201,
+                                    category: "Hardware",
+                                    name: "ฟิล์มกระจก รุ่น Galaxy Tab S10 FE (PR-05)",
+                                    qty: 3,
+                                    quotation: true,
+                                    pr: true,
+                                    date: "2026-11-24",
+                                    dueDate: "2026-11-26",
+                                    status: "รอดำเนินการ",
+                                    vendor: "-",
+                                    note: "สำหรับร้าน Tonkatsu สาขา Emquatier (ด่วน)"
+                                },
+                                {
+                                    id: 202,
+                                    category: "Hardware",
+                                    name: "เคสใส รุ่น Galaxy Tab S10 FE (PR-05)",
+                                    qty: 3,
+                                    quotation: true,
+                                    pr: true,
+                                    date: "2026-11-24",
+                                    dueDate: "2026-11-26",
+                                    status: "รอดำเนินการ",
+                                    vendor: "-",
+                                    note: "สำหรับร้าน Tonkatsu สาขา Emquatier (ด่วน)"
+                                },
+                                {
+                                    id: 203,
+                                    category: "Hardware",
+                                    name: "UPS (เครื่องสำรองไฟฟ้า) SYNDOME ECO II-1200-LCD (1200VA/720WATT) (PR-05)",
+                                    qty: 1,
+                                    quotation: true,
+                                    pr: true,
+                                    date: "2026-11-24",
+                                    dueDate: "2026-11-26",
+                                    status: "รอดำเนินการ",
+                                    vendor: "-",
+                                    note: "สำหรับร้าน Tonkatsu สาขา Emquatier (ด่วน)"
+                                }
+                            ]
+                        },
+                        {
+                            id: 'br_tk_paragon',
+                            name: 'สาขา Siam Paragon ชั้น G',
+                            items: []
+                        }
+                    ]
+                },
+                roka: {
+                    activeBranchId: 'br_rk_siam',
+                    branches: [
+                        {
+                            id: 'br_rk_siam',
+                            name: 'สาขา Siam Square',
+                            items: [
+                                {
+                                    id: 301,
+                                    category: "Hardware",
+                                    name: "UPS (เครื่องสำรองไฟฟ้า) SYNDOME ECO II-1200-LCD (1200VA/720WATT) (PR-03)",
+                                    qty: 3,
+                                    quotation: true,
+                                    pr: true,
+                                    date: "2026-11-24",
+                                    dueDate: "2026-11-26",
+                                    status: "รอดำเนินการ",
+                                    vendor: "-",
+                                    note: "สำหรับร้าน Sushi Roka สาขา Siamsquare (กำลังดำเนินการเปิด PR)"
+                                }
+                            ]
+                        },
+                        {
+                            id: 'br_rk_bangna',
+                            name: 'สาขา Central Bangna ชั้น 5',
+                            items: []
+                        }
+                    ]
+                },
+                seki: {
+                    activeBranchId: 'br_sk_eq',
+                    branches: [
+                        { id: 'br_sk_eq', name: 'สาขา Emquartier ชั้น 4 (EQ)', items: [] },
+                        { id: 'br_sk_pg', name: 'สาขา Siam Paragon ชั้น 5 (PG)', items: [] },
+                        { id: 'br_sk_pgg', name: 'สาขา Siam Paragon ชั้น G (PGG)', items: [] },
+                        { id: 'br_sk_cl', name: 'สาขา Central Ladprao ชั้น 4 (CL)', items: [] },
+                        { id: 'br_sk_ctw', name: 'สาขา Central World ชั้น 7 (CTW)', items: [] },
+                        { id: 'br_sk_ev', name: 'สาขา Central Eastville ชั้น 2 (EV)', items: [] },
+                        { id: 'br_sk_bk', name: 'สาขา The Mall Bangkapi ชั้น 3 (BK)', items: [] },
+                        { id: 'br_sk_mb', name: 'สาขา Mega Bangna ชั้น 1 (MB)', items: [] },
+                        { id: 'br_sk_ng', name: 'สาขา The Mall Ngamwongwan ชั้น 5 (NG)', items: [] },
+                        { id: 'br_sk_wv', name: 'สาขา Central Westville ชั้น G (WV)', items: [] }
+                    ]
+                },
+                hq: {
+                    activeBranchId: 'br_hq_central',
+                    branches: [
+                        {
+                            id: 'br_hq_central',
+                            name: 'ส่วนกลาง (Infrastructure & ระบบบริษัท)',
+                            items: [
+                                {
+                                    id: 401,
+                                    category: "Software & License",
+                                    name: "Enterprise Cloud - Nutanix 1 VM (CPU 4 Cores, RAM 16 GB, Disk 500 GB, Windows Server) รวม Anti Virus CrowdStrike - MSSP Advanced Defend 1 License / สัญญา 12 เดือน (16/11/2026 - 15/11/2027) (PR-01)",
+                                    qty: 1,
+                                    quotation: true,
+                                    pr: true,
+                                    date: "2026-11-24",
+                                    dueDate: "2026-11-27",
+                                    status: "รอดำเนินการ",
+                                    vendor: "United Information Highway (UIH) / QO-2026100889 (5,350/เดือน)",
+                                    note: "ต่อสัญญา Cloud Service - สัญญาเริ่ม 16/11/2026 แล้ว ใบเสนอราคาลงวันที่ 16-Oct-2026 อายุ 30 วัน ควรขอยืนยันราคาใหม่"
+                                },
+                                {
+                                    id: 402,
+                                    category: "Software & License",
+                                    name: "Domain Name Renewal Fee therestaurantgroup.co.th (30/11/2026 - 29/11/2027) (PR-02)",
+                                    qty: 1,
+                                    quotation: true,
+                                    pr: true,
+                                    date: "2026-11-24",
+                                    dueDate: "2026-11-27",
+                                    status: "รอดำเนินการ",
+                                    vendor: "T.H.NIC / Invoice 21900171422",
+                                    note: "ต่ออายุ Domain - ต้องชำระภายใน 04/12/2026 (หมดอายุ 29/11/2026)"
+                                },
+                                {
+                                    id: 403,
+                                    category: "Hardware",
+                                    name: "Tablet Samsung Galaxy Tab S10 FE (Wi-Fi) (PR-03)",
+                                    qty: 2,
+                                    quotation: true,
+                                    pr: true,
+                                    date: "2026-11-24",
+                                    dueDate: "2026-11-26",
+                                    status: "รอดำเนินการ",
+                                    vendor: "-",
+                                    note: "สำรองกรณีหน้าสาขามีปัญหา (ด่วน)"
+                                },
+                                {
+                                    id: 404,
+                                    category: "Hardware",
+                                    name: "ฟิล์มกระจก รุ่น Galaxy Tab S10 FE (PR-03)",
+                                    qty: 2,
+                                    quotation: true,
+                                    pr: true,
+                                    date: "2026-11-24",
+                                    dueDate: "2026-11-26",
+                                    status: "รอดำเนินการ",
+                                    vendor: "-",
+                                    note: "สำรองกรณีหน้าสาขามีปัญหา (ด่วน)"
+                                },
+                                {
+                                    id: 405,
+                                    category: "Hardware",
+                                    name: "เคสใส รุ่น Galaxy Tab S10 FE (PR-03)",
+                                    qty: 2,
+                                    quotation: true,
+                                    pr: true,
+                                    date: "2026-11-24",
+                                    dueDate: "2026-11-26",
+                                    status: "รอดำเนินการ",
+                                    vendor: "-",
+                                    note: "สำรองกรณีหน้าสาขามีปัญหา (ด่วน)"
+                                }
+                            ]
+                        },
+                        {
+                            id: 'br_hq_newstaff',
+                            name: 'อุปกรณ์พนักงานใหม่ / ฝ่ายปฏิบัติการ',
+                            items: [
+                                {
+                                    id: 406,
+                                    category: "Hardware",
+                                    name: "NOTEBOOK LENOVO (CPU Core i5, RAM 16GB, Storage 512GB M.2/SSD, OS Win11 Pro OEM) (PR-06)",
+                                    qty: 4,
+                                    quotation: true,
+                                    pr: true,
+                                    date: "2026-11-10",
+                                    dueDate: "2026-11-17",
+                                    status: "กำลังจัดส่ง",
+                                    vendor: "-",
+                                    note: "สำหรับพนักงานใหม่ 4 ท่าน (บุญสิตา, วรชัย, ศิริวัฒน์, นริศร) - ส่ง PR แล้ว รอจัดซื้อ (เลยกำหนด 7 วัน)"
+                                },
+                                {
+                                    id: 407,
+                                    category: "Hardware",
+                                    name: "เมาส์ไร้สาย (กรณีถ้าไม่แถมมาด้วย) (PR-06)",
+                                    qty: 4,
+                                    quotation: true,
+                                    pr: true,
+                                    date: "2026-11-10",
+                                    dueDate: "2026-11-17",
+                                    status: "กำลังจัดส่ง",
+                                    vendor: "-",
+                                    note: "สำหรับพนักงานใหม่ 4 คน - ส่ง PR แล้ว รอจัดซื้อ"
+                                },
+                                {
+                                    id: 408,
+                                    category: "Hardware",
+                                    name: "กระเป๋าสะพาย (กรณีถ้าไม่แถมมาด้วย) (PR-06)",
+                                    qty: 4,
+                                    quotation: true,
+                                    pr: true,
+                                    date: "2026-11-10",
+                                    dueDate: "2026-11-17",
+                                    status: "กำลังจัดส่ง",
+                                    vendor: "-",
+                                    note: "สำหรับพนักงานใหม่ 4 คน - ส่ง PR แล้ว รอจัดซื้อ"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            };
+        }
+
+        // Theme configuration per brand
+        const BRAND_META = {
+            handroll: {
+                title: "Seki Hand Roll & Shamen",
+                shortName: "Hand Roll",
+                sectionLabel: "สาขา:",
+                addBtnText: "เพิ่มสาขา",
+                logoBg: "bg-emerald-600",
+                badgeClass: "bg-emerald-50 text-emerald-700 border-emerald-200",
+                activeTabClass: "bg-white text-emerald-700 shadow-xs",
+                activeBranchClass: "bg-emerald-600 text-white border-emerald-600 shadow-xs",
+                activeCatClass: "bg-emerald-600 text-white shadow-xs",
+                addBtnClass: "bg-emerald-600 hover:bg-emerald-700"
+            },
+            tonkatsu: {
+                title: "Tonkatsu Marushichi",
+                shortName: "Tonkatsu",
+                sectionLabel: "สาขา:",
+                addBtnText: "เพิ่มสาขา",
+                logoBg: "bg-amber-600",
+                badgeClass: "bg-amber-50 text-amber-800 border-amber-200",
+                activeTabClass: "bg-white text-amber-700 shadow-xs",
+                activeBranchClass: "bg-amber-600 text-white border-amber-600 shadow-xs",
+                activeCatClass: "bg-amber-600 text-white shadow-xs",
+                addBtnClass: "bg-amber-600 hover:bg-amber-700"
+            },
+            roka: {
+                title: "Sushi Roka",
+                shortName: "Roka",
+                sectionLabel: "สาขา:",
+                addBtnText: "เพิ่มสาขา",
+                logoBg: "bg-rose-600",
+                badgeClass: "bg-rose-50 text-rose-700 border-rose-200",
+                activeTabClass: "bg-white text-rose-700 shadow-xs",
+                activeBranchClass: "bg-rose-600 text-white border-rose-600 shadow-xs",
+                activeCatClass: "bg-rose-600 text-white shadow-xs",
+                addBtnClass: "bg-rose-600 hover:bg-rose-700"
+            },
+            seki: {
+                title: "Sushi Seki (สาขาหน้าร้าน)",
+                shortName: "Sushi Seki",
+                sectionLabel: "สาขาหน้าร้าน (10 สาขา):",
+                addBtnText: "เพิ่มสาขา",
+                logoBg: "bg-indigo-600",
+                badgeClass: "bg-indigo-50 text-indigo-700 border-indigo-200",
+                activeTabClass: "bg-white text-indigo-700 shadow-xs",
+                activeBranchClass: "bg-indigo-600 text-white border-indigo-600 shadow-xs",
+                activeCatClass: "bg-indigo-600 text-white shadow-xs",
+                addBtnClass: "bg-indigo-600 hover:bg-indigo-700"
+            },
+            hq: {
+                title: "HQ / สำนักงานใหญ่",
+                shortName: "HQ",
+                sectionLabel: "ส่วนงาน / แผนก:",
+                addBtnText: "เพิ่มส่วนงาน",
+                logoBg: "bg-slate-800",
+                badgeClass: "bg-slate-100 text-slate-800 border-slate-300",
+                activeTabClass: "bg-white text-slate-900 shadow-xs",
+                activeBranchClass: "bg-slate-800 text-white border-slate-800 shadow-xs",
+                activeCatClass: "bg-slate-800 text-white shadow-xs",
+                addBtnClass: "bg-slate-800 hover:bg-slate-900"
+            }
+        };
+
+        const ALL_TAB_KEYS = ['handroll', 'tonkatsu', 'roka', 'seki', 'hq'];
+
+        // Application State
+        let db = {};
+        let currentBrand = 'handroll';
+        let currentCategory = 'ALL';
+        let currentStatusFilter = 'ALL';
+        let searchQuery = '';
+        let confirmCallback = null;
+
+        // Check if an item is Overdue (Due Date < Today and status is not 'ได้รับแล้ว' or 'ยกเลิก')
+        function isItemOverdue(item) {
+            if (!item || !item.dueDate) return false;
+            const status = item.status || 'รอดำเนินการ';
+            if (status === 'ได้รับแล้ว' || status === 'ยกเลิก') return false;
+
+            const today = new Date();
+            const yyyy = today.getFullYear();
+            const mm = String(today.getMonth() + 1).padStart(2, '0');
+            const dd = String(today.getDate()).padStart(2, '0');
+            const todayStr = `${yyyy}-${mm}-${dd}`;
+
+            return item.dueDate < todayStr;
+        }
+
+        // Load or Initialize Database safely
+        function initDatabase() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && ALL_TAB_KEYS.every(k => parsed[k] && Array.isArray(parsed[k].branches))) {
+                        db = parsed;
+                        return;
+                    }
+                }
+            } catch (e) {
+                console.warn('Failed to parse localStorage, resetting to defaults:', e);
+            }
+            db = getDefaultDatabase();
+            saveDatabase();
+        }
+
+        function saveDatabase() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+            } catch (e) {
+                console.error('Error saving to localStorage:', e);
+            }
+            updateBrandCounts();
+        }
+
+        // Helper to get active branch object
+        function getActiveBranch() {
+            const brandObj = db[currentBrand];
+            if (!brandObj || !brandObj.branches || brandObj.branches.length === 0) {
+                return null;
+            }
+            let branch = brandObj.branches.find(b => b.id === brandObj.activeBranchId);
+            if (!branch) {
+                branch = brandObj.branches[0];
+                brandObj.activeBranchId = branch.id;
+            }
+            return branch;
+        }
+
+        // Update total item counts on top brand tabs
+        function updateBrandCounts() {
+            ALL_TAB_KEYS.forEach(bKey => {
+                const brandObj = db[bKey];
+                const total = brandObj && brandObj.branches
+                    ? brandObj.branches.reduce((sum, br) => sum + (br.items ? br.items.length : 0), 0)
+                    : 0;
+                const badgeEl = document.getElementById(`count-brand-${bKey}`);
+                if (badgeEl) badgeEl.textContent = total;
+            });
+        }
+
+        // Switch active brand
+        function switchBrand(brandKey) {
+            if (!BRAND_META[brandKey]) return;
+            currentBrand = brandKey;
+            const meta = BRAND_META[brandKey];
+
+            // Update Header Styling
+            document.getElementById('brandLogoBox').className = `w-11 h-11 rounded-2xl ${meta.logoBg} text-white flex items-center justify-center shadow-sm transition-colors shrink-0`;
+            document.getElementById('headerBrandTitle').textContent = meta.title;
+            document.getElementById('headerBrandBadge').className = `px-2.5 py-0.5 text-xs font-bold rounded-full border ${meta.badgeClass}`;
+            document.getElementById('addItemBtn').className = `px-4 py-2 ${meta.addBtnClass} text-white text-xs font-bold rounded-xl shadow-xs transition flex items-center gap-1.5 whitespace-nowrap`;
+
+            // Update Section labels for Branch vs HQ Department
+            document.getElementById('branchSectionLabel').innerHTML = `<i class="fa-solid ${brandKey === 'hq' ? 'fa-building' : 'fa-store'} text-slate-500"></i> ${meta.sectionLabel}`;
+            document.getElementById('addBranchBtnLabel').innerHTML = `<i class="fa-solid fa-plus"></i> ${meta.addBtnText}`;
+
+            // Update Brand Tabs visual state
+            ALL_TAB_KEYS.forEach(key => {
+                const tabEl = document.getElementById(`tab-${key}`);
+                if (key === brandKey) {
+                    tabEl.className = `brand-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap ${BRAND_META[key].activeTabClass}`;
+                } else {
+                    tabEl.className = `brand-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 hover:bg-white/50 transition whitespace-nowrap`;
+                }
+            });
+
+            renderBranchTabs();
+            filterCategory(currentCategory);
+            updateStats();
+            renderTable();
+        }
+
+        // Render Branch Tabs for current brand
+        function renderBranchTabs() {
+            const container = document.getElementById('branchTabsList');
+            const brandObj = db[currentBrand];
+            const activeBranch = getActiveBranch();
+            const meta = BRAND_META[currentBrand];
+
+            container.innerHTML = '';
+            brandObj.branches.forEach(branch => {
+                const isActive = activeBranch && branch.id === activeBranch.id;
+                const btn = document.createElement('button');
+                btn.onclick = () => switchBranch(branch.id);
+                btn.className = isActive
+                    ? `px-3 py-1.5 rounded-xl border text-xs font-bold transition flex items-center gap-2 ${meta.activeBranchClass}`
+                    : `px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold transition flex items-center gap-2`;
+
+                btn.innerHTML = `
+                    <span>${escapeHtml(branch.name)}</span>
+                    <span class="px-1.5 py-0.2 rounded-full text-[11px] ${isActive ? 'bg-white/25 text-white' : 'bg-slate-200 text-slate-600'}">
+                        ${branch.items.length}
+                    </span>
+                `;
+                container.appendChild(btn);
+            });
+
+            // Disable delete branch button if only 1 branch remains
+            const delBtn = document.getElementById('deleteBranchBtn');
+            if (brandObj.branches.length <= 1) {
+                delBtn.classList.add('opacity-40', 'cursor-not-allowed');
+                delBtn.disabled = true;
+            } else {
+                delBtn.classList.remove('opacity-40', 'cursor-not-allowed');
+                delBtn.disabled = false;
+            }
+        }
+
+        // Switch active branch within current brand
+        function switchBranch(branchId) {
+            db[currentBrand].activeBranchId = branchId;
+            saveDatabase();
+            renderBranchTabs();
+            updateStats();
+            renderTable();
+        }
+
+        // Load Standard 18-item Branch Template into current active branch
+        function loadStandardTemplateToCurrentBranch() {
+            const branch = getActiveBranch();
+            if (!branch) return;
+
+            const todayStr = new Date().toISOString().split('T')[0];
+            const newItems = STANDARD_BRANCH_TEMPLATE.map((tpl, idx) => ({
+                ...tpl,
+                id: Date.now() + idx + 1,
+                date: todayStr,
+                dueDate: ""
+            }));
+
+            branch.items.push(...newItems);
+            saveDatabase();
+            renderBranchTabs();
+            updateStats();
+            renderTable();
+            showToast(`โหลดรายการอุปกรณ์มาตรฐาน 18 รายการเข้า "${branch.name}" เรียบร้อย`);
+        }
+
+        // Update 5 Summary Cards
+        function updateStats() {
+            const branch = getActiveBranch();
+            const items = branch ? branch.items : [];
+
+            const total = items.length;
+            const received = items.filter(i => i.status === 'ได้รับแล้ว').length;
+            const shipping = items.filter(i => i.status === 'กำลังจัดส่ง').length;
+            const pending = items.filter(i => !i.status || i.status === 'รอดำเนินการ').length;
+            const overdue = items.filter(i => isItemOverdue(i)).length;
+            const cancelled = items.filter(i => i.status === 'ยกเลิก').length;
+
+            document.getElementById('statTotal').textContent = total;
+            document.getElementById('statReceived').textContent = received;
+            document.getElementById('statShipping').textContent = shipping;
+            document.getElementById('statPending').textContent = pending;
+            document.getElementById('statOverdue').textContent = overdue;
+            document.getElementById('statCancelled').textContent = cancelled;
+        }
+
+        // Filter Category
+        function filterCategory(category) {
+            currentCategory = category;
+            const activeClass = BRAND_META[currentBrand].activeCatClass;
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                if (btn.getAttribute('data-category') === category) {
+                    btn.className = `category-btn px-3 py-1.5 text-xs font-bold rounded-xl transition ${activeClass}`;
+                } else {
+                    btn.className = `category-btn px-3 py-1.5 text-xs font-semibold rounded-xl bg-slate-100 text-slate-600 hover:bg-slate-200 transition`;
+                }
+            });
+            renderTable();
+        }
+
+        // Filter Status
+        function filterStatus(status) {
+            currentStatusFilter = status;
+            renderTable();
+        }
+
+        // Get styling classes for Status Dropdown badge
+        function getStatusBadgeClasses(status) {
+            switch (status) {
+                case 'ได้รับแล้ว':
+                    return 'bg-emerald-100 text-emerald-800 border-emerald-200';
+                case 'กำลังจัดส่ง':
+                    return 'bg-amber-100 text-amber-800 border-amber-200';
+                case 'ยกเลิก':
+                    return 'bg-rose-100 text-rose-800 border-rose-200';
+                default: // รอดำเนินการ
+                    return 'bg-slate-100 text-slate-700 border-slate-200';
+            }
+        }
+
+        // Get styling classes for TRUE/FALSE Dropdown badge
+        function getBoolBadgeClasses(val) {
+            return val
+                ? 'bg-emerald-100 text-emerald-800 border-emerald-200'
+                : 'bg-rose-100 text-rose-700 border-rose-200';
+        }
+
+        // Render Main Table
+        function renderTable() {
+            const tbody = document.getElementById('equipmentTableBody');
+            const emptyState = document.getElementById('emptyState');
+            const emptyTitle = document.getElementById('emptyStateTitle');
+            const emptyDesc = document.getElementById('emptyStateDesc');
+            const emptyActions = document.getElementById('emptyStateQuickActions');
+
+            const branch = getActiveBranch();
+            const items = branch ? branch.items : [];
+
+            const q = searchQuery.trim().toLowerCase();
+            const filtered = items.filter(item => {
+                const matchCat = currentCategory === 'ALL' || item.category === currentCategory;
+                const st = item.status || 'รอดำเนินการ';
+                const matchStatus = currentStatusFilter === 'ALL'
+                    || (currentStatusFilter === 'OVERDUE' ? isItemOverdue(item) : st === currentStatusFilter);
+                const matchSearch = !q ||
+                    (item.name && item.name.toLowerCase().includes(q)) ||
+                    (item.category && item.category.toLowerCase().includes(q)) ||
+                    (item.vendor && item.vendor.toLowerCase().includes(q)) ||
+                    (item.note && item.note.toLowerCase().includes(q));
+                return matchCat && matchStatus && matchSearch;
+            });
+
+            tbody.innerHTML = '';
+            if (filtered.length === 0) {
+                emptyState.classList.remove('hidden');
+                if (items.length === 0) {
+                    emptyTitle.textContent = `ยังไม่มีรายการอุปกรณ์ใน "${branch ? branch.name : ''}"`;
+                    emptyDesc.textContent = 'คุณสามารถกดปุ่มด้านล่างเพื่อโหลดรายการอุปกรณ์มาตรฐานเปิดสาขา (18 รายการ) หรือเพิ่มรายการ PR ใหม่ด้วยตนเอง';
+                    emptyActions.classList.remove('hidden');
+                } else {
+                    emptyTitle.textContent = 'ไม่พบรายการอุปกรณ์ที่ตรงกับเงื่อนไขการค้นหา';
+                    emptyDesc.textContent = 'ลองเปลี่ยนคำค้นหาหรือเลือกตัวกรองหมวดหมู่/สถานะเป็น "ทั้งหมด"';
+                    emptyActions.classList.add('hidden');
+                }
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            // Group items by category in display order
+            const categoryOrder = ["Hardware", "Software & License", "Internet & Network", "ระบบ CCTV"];
+            const grouped = {};
+            filtered.forEach(item => {
+                const cat = item.category || "Hardware";
+                if (!grouped[cat]) grouped[cat] = [];
+                grouped[cat].push(item);
+            });
+
+            const allCategories = [...new Set([...categoryOrder, ...Object.keys(grouped)])];
+
+            allCategories.forEach(cat => {
+                const catItems = grouped[cat];
+                if (!catItems || catItems.length === 0) return;
+
+                // Category Header Row (colspan = 10)
+                const catRow = document.createElement('tr');
+                catRow.className = 'bg-slate-100/80 border-y border-slate-200';
+                catRow.innerHTML = `
+                    <td colspan="10" class="py-2 px-4 text-xs font-bold uppercase tracking-wider text-slate-700">
+                        <div class="flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-slate-500"></span>
+                            <span>${escapeHtml(cat)}</span>
+                            <span class="text-[11px] font-normal text-slate-500">(${catItems.length} รายการ)</span>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(catRow);
+
+                // Item Rows
+                catItems.forEach(item => {
+                    const tr = document.createElement('tr');
+                    const overdue = isItemOverdue(item);
+                    tr.className = overdue
+                        ? 'bg-rose-50/40 hover:bg-rose-50/70 transition align-top'
+                        : 'hover:bg-slate-50/90 transition align-top';
+
+                    const statusVal = item.status || 'รอดำเนินการ';
+                    const statusClass = getStatusBadgeClasses(statusVal);
+                    const quotClass = getBoolBadgeClasses(item.quotation);
+                    const prClass = getBoolBadgeClasses(item.pr);
+
+                    const dueDateInputClass = overdue
+                        ? 'px-2 py-1 bg-rose-100 border border-rose-300 text-rose-800 font-bold rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-rose-400'
+                        : 'px-2 py-1 bg-slate-50 hover:bg-white focus:bg-white border border-slate-200 rounded-lg text-xs text-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-400';
+
+                    tr.innerHTML = `
+                        <td class="py-3 px-4">
+                            <div class="font-medium text-slate-800 leading-snug">${escapeHtml(item.name)}</div>
+                        </td>
+                        <td class="py-3 px-2 text-center">
+                            <input type="number" min="1" value="${item.qty}"
+                                onchange="updateItemField(${item.id}, 'qty', parseInt(this.value, 10) || 1)"
+                                class="w-14 text-center px-1.5 py-1 bg-slate-50 hover:bg-white focus:bg-white border border-slate-200 rounded-lg text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-400">
+                        </td>
+                        <td class="py-3 px-2 text-center">
+                            <select onchange="updateItemField(${item.id}, 'quotation', this.value === 'true')"
+                                class="badge-select px-2.5 py-1 rounded-full border text-xs font-bold cursor-pointer focus:outline-none ${quotClass}">
+                                <option value="true" ${item.quotation ? 'selected' : ''}>TRUE</option>
+                                <option value="false" ${!item.quotation ? 'selected' : ''}>FALSE</option>
+                            </select>
+                        </td>
+                        <td class="py-3 px-2 text-center">
+                            <select onchange="updateItemField(${item.id}, 'pr', this.value === 'true')"
+                                class="badge-select px-2.5 py-1 rounded-full border text-xs font-bold cursor-pointer focus:outline-none ${prClass}">
+                                <option value="true" ${item.pr ? 'selected' : ''}>TRUE</option>
+                                <option value="false" ${!item.pr ? 'selected' : ''}>FALSE</option>
+                            </select>
+                        </td>
+                        <td class="py-3 px-2 text-center">
+                            <input type="date" value="${item.date || ''}"
+                                onchange="updateItemField(${item.id}, 'date', this.value)"
+                                class="px-2 py-1 bg-slate-50 hover:bg-white focus:bg-white border border-slate-200 rounded-lg text-xs text-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-400">
+                        </td>
+                        <td class="py-3 px-2 text-center">
+                            <div class="inline-flex flex-col items-center gap-1">
+                                <input type="date" value="${item.dueDate || ''}"
+                                    onchange="updateItemField(${item.id}, 'dueDate', this.value)"
+                                    class="${dueDateInputClass}">
+                                ${overdue ? '<span class="inline-flex items-center gap-1 px-1.5 py-0.2 rounded-full bg-rose-600 text-white text-[10px] font-bold"><i class="fa-solid fa-circle-exclamation"></i> เลยกำหนด</span>' : ''}
+                            </div>
+                        </td>
+                        <td class="py-3 px-2 text-center">
+                            <select onchange="updateItemField(${item.id}, 'status', this.value)"
+                                class="badge-select px-2.5 py-1 rounded-full border text-xs font-bold cursor-pointer focus:outline-none ${statusClass}">
+                                <option value="รอดำเนินการ" ${statusVal === 'รอดำเนินการ' ? 'selected' : ''}>รอดำเนินการ</option>
+                                <option value="กำลังจัดส่ง" ${statusVal === 'กำลังจัดส่ง' ? 'selected' : ''}>กำลังจัดส่ง</option>
+                                <option value="ได้รับแล้ว" ${statusVal === 'ได้รับแล้ว' ? 'selected' : ''}>ได้รับแล้ว</option>
+                                <option value="ยกเลิก" ${statusVal === 'ยกเลิก' ? 'selected' : ''}>ยกเลิก</option>
+                            </select>
+                        </td>
+                        <td class="py-3 px-2">
+                            <input type="text" value="${escapeHtml(item.vendor || '')}" placeholder="-"
+                                onchange="updateItemField(${item.id}, 'vendor', this.value)"
+                                class="w-full min-w-[100px] px-2 py-1 bg-transparent hover:bg-slate-50 focus:bg-white border border-transparent hover:border-slate-200 focus:border-slate-300 rounded-lg text-xs text-slate-700 focus:outline-none">
+                        </td>
+                        <td class="py-3 px-2">
+                            <input type="text" value="${escapeHtml(item.note || '')}" placeholder="เพิ่มหมายเหตุ..."
+                                onchange="updateItemField(${item.id}, 'note', this.value)"
+                                class="w-full min-w-[130px] px-2 py-1 bg-transparent hover:bg-slate-50 focus:bg-white border border-transparent hover:border-slate-200 focus:border-slate-300 rounded-lg text-xs text-slate-600 focus:outline-none">
+                        </td>
+                        <td class="py-3 px-2 text-center">
+                            <button onclick="confirmDeleteItem(${item.id})" class="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition" title="ลบรายการนี้">
+                                <i class="fa-solid fa-trash-can text-xs"></i>
+                            </button>
+                        </td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            });
+        }
+
+        // Update an individual field of an item
+        function updateItemField(itemId, field, value) {
+            const branch = getActiveBranch();
+            if (!branch) return;
+            const item = branch.items.find(i => i.id === itemId);
+            if (!item) return;
+
+            item[field] = value;
+            saveDatabase();
+            updateStats();
+            renderTable();
+            showToast('บันทึกการเปลี่ยนแปลงแล้ว');
+        }
+
+        // Delete Item with Confirmation Modal
+        function confirmDeleteItem(itemId) {
+            const branch = getActiveBranch();
+            if (!branch) return;
+            const item = branch.items.find(i => i.id === itemId);
+            if (!item) return;
+
+            openConfirmModal(
+                'ลบรายการอุปกรณ์',
+                `คุณต้องการลบรายการ "${item.name}" ออกจาก "${branch.name}" ใช่หรือไม่?`,
+                () => {
+                    branch.items = branch.items.filter(i => i.id !== itemId);
+                    saveDatabase();
+                    renderBranchTabs();
+                    updateStats();
+                    renderTable();
+                    showToast('ลบรายการเรียบร้อย');
+                }
+            );
+        }
+
+        // Add Item Modal Controls
+        function openAddItemModal() {
+            const todayStr = new Date().toISOString().split('T')[0];
+            document.getElementById('newItemName').value = '';
+            document.getElementById('newItemQty').value = 1;
+            document.getElementById('newItemDate').value = todayStr;
+            document.getElementById('newItemDueDate').value = '';
+            document.getElementById('newItemQuotation').value = 'true';
+            document.getElementById('newItemPr').value = 'true';
+            document.getElementById('newItemStatus').value = 'รอดำเนินการ';
+            document.getElementById('newItemVendor').value = '-';
+            document.getElementById('newItemNote').value = '';
+            document.getElementById('addItemModal').classList.remove('hidden');
+        }
+
+        function closeAddItemModal() {
+            document.getElementById('addItemModal').classList.add('hidden');
+        }
+
+        function handleAddItemSubmit(e) {
+            e.preventDefault();
+            const branch = getActiveBranch();
+            if (!branch) return;
+
+            const newItem = {
+                id: Date.now(),
+                category: document.getElementById('newItemCategory').value,
+                name: document.getElementById('newItemName').value.trim(),
+                qty: parseInt(document.getElementById('newItemQty').value, 10) || 1,
+                quotation: document.getElementById('newItemQuotation').value === 'true',
+                pr: document.getElementById('newItemPr').value === 'true',
+                date: document.getElementById('newItemDate').value,
+                dueDate: document.getElementById('newItemDueDate').value,
+                status: document.getElementById('newItemStatus').value,
+                vendor: document.getElementById('newItemVendor').value.trim() || '-',
+                note: document.getElementById('newItemNote').value.trim()
+            };
+
+            branch.items.push(newItem);
+            saveDatabase();
+            renderBranchTabs();
+            updateStats();
+            renderTable();
+            closeAddItemModal();
+            showToast('เพิ่มรายการใหม่เรียบร้อย');
+        }
+
+        // Add Branch Modal Controls
+        function openAddBranchModal() {
+            document.getElementById('modalBrandLabel').textContent = BRAND_META[currentBrand].title;
+            document.getElementById('newBranchNameInput').value = '';
+            document.getElementById('addBranchModal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('newBranchNameInput').focus(), 50);
+        }
+
+        function closeAddBranchModal() {
+            document.getElementById('addBranchModal').classList.add('hidden');
+        }
+
+        function handleAddBranchSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('newBranchNameInput').value.trim();
+            if (!name) return;
+
+            const mode = document.querySelector('input[name="branchInitMode"]:checked').value;
+            const newId = `br_${currentBrand}_${Date.now()}`;
+            let items = [];
+
+            if (mode === 'template') {
+                const todayStr = new Date().toISOString().split('T')[0];
+                items = STANDARD_BRANCH_TEMPLATE.map((tpl, idx) => ({
+                    ...tpl,
+                    id: Date.now() + idx + 1,
+                    date: todayStr,
+                    dueDate: ""
+                }));
+            }
+
+            db[currentBrand].branches.push({
+                id: newId,
+                name: name,
+                items: items
+            });
+            db[currentBrand].activeBranchId = newId;
+
+            saveDatabase();
+            renderBranchTabs();
+            updateStats();
+            renderTable();
+            closeAddBranchModal();
+            showToast(`เพิ่ม "${name}" เรียบร้อย`);
+        }
+
+        // Rename Branch Modal Controls
+        function openRenameBranchModal() {
+            const branch = getActiveBranch();
+            if (!branch) return;
+            document.getElementById('renameBranchInput').value = branch.name;
+            document.getElementById('renameBranchModal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('renameBranchInput').focus(), 50);
+        }
+
+        function closeRenameBranchModal() {
+            document.getElementById('renameBranchModal').classList.add('hidden');
+        }
+
+        function handleRenameBranchSubmit(e) {
+            e.preventDefault();
+            const newName = document.getElementById('renameBranchInput').value.trim();
+            const branch = getActiveBranch();
+            if (!newName || !branch) return;
+
+            branch.name = newName;
+            saveDatabase();
+            renderBranchTabs();
+            closeRenameBranchModal();
+            showToast(`เปลี่ยนชื่อเป็น "${newName}" แล้ว`);
+        }
+
+        // Delete Branch Confirmation
+        function confirmDeleteBranch() {
+            const brandObj = db[currentBrand];
+            const branch = getActiveBranch();
+            if (!branch || brandObj.branches.length <= 1) return;
+
+            openConfirmModal(
+                'ลบสาขา / ส่วนงาน',
+                `คุณต้องการลบ "${branch.name}" และรายการทั้งหมดในส่วนนี้ (${branch.items.length} รายการ) ใช่หรือไม่?`,
+                () => {
+                    brandObj.branches = brandObj.branches.filter(b => b.id !== branch.id);
+                    brandObj.activeBranchId = brandObj.branches[0].id;
+                    saveDatabase();
+                    renderBranchTabs();
+                    updateStats();
+                    renderTable();
+                    showToast(`ลบ "${branch.name}" เรียบร้อย`);
+                }
+            );
+        }
+
+        // Reset Controls
+        function confirmResetCurrentBrand() {
+            const brandTitle = BRAND_META[currentBrand].title;
+            openConfirmModal(
+                `รีเซ็ตข้อมูล ${brandTitle}`,
+                `ข้อมูลสาขาและรายการทั้งหมดของ ${brandTitle} จะถูกคืนค่ากลับไปเป็นข้อมูลเริ่มต้น คุณแน่ใจหรือไม่?`,
+                () => {
+                    const defaults = getDefaultDatabase();
+                    db[currentBrand] = defaults[currentBrand];
+                    saveDatabase();
+                    renderBranchTabs();
+                    updateStats();
+                    renderTable();
+                    showToast(`รีเซ็ตข้อมูล ${brandTitle} เรียบร้อย`);
+                }
+            );
+        }
+
+        function confirmResetAllBrands() {
+            openConfirmModal(
+                'รีเซ็ตข้อมูลทั้งหมด (ทั้ง 5 แท็บ)',
+                'ข้อมูลทั้งหมดของ Hand Roll, Tonkatsu, Roka, Sushi Seki และ HQ จะถูกรีเซ็ตกลับเป็นข้อมูลเริ่มต้น คุณแน่ใจหรือไม่?',
+                () => {
+                    db = getDefaultDatabase();
+                    saveDatabase();
+                    switchBrand(currentBrand);
+                    showToast('รีเซ็ตข้อมูลทั้งหมดเรียบร้อย');
+                }
+            );
+        }
+
+        // Custom Confirm Modal Helpers
+        function openConfirmModal(title, message, onConfirm) {
+            document.getElementById('confirmModalTitle').textContent = title;
+            document.getElementById('confirmModalMessage').textContent = message;
+            confirmCallback = onConfirm;
+            document.getElementById('confirmModal').classList.remove('hidden');
+        }
+
+        function closeConfirmModal() {
+            document.getElementById('confirmModal').classList.add('hidden');
+            confirmCallback = null;
+        }
+
+        document.getElementById('confirmModalActionBtn').addEventListener('click', () => {
+            if (typeof confirmCallback === 'function') {
+                confirmCallback();
+            }
+            closeConfirmModal();
+        });
+
+        // Export CSV for current active branch (Includes Due Date)
+        function exportCurrentBranchCSV() {
+            const branch = getActiveBranch();
+            if (!branch) return;
+            const brandTitle = BRAND_META[currentBrand].title;
+
+            const headers = ['แบรนด์/หมวด', 'สาขา/ส่วนงาน', 'หมวดหมู่อุปกรณ์', 'รายการอุปกรณ์', 'จำนวน', 'ขอใบเสนอราคา', 'เปิด PR', 'วันที่ (Request Date)', 'Due Date (กำหนดส่งมอบ)', 'สถานะ', 'Vender', 'หมายเหตุ'];
+            const rows = branch.items.map(item => [
+                brandTitle,
+                branch.name,
+                item.category,
+                item.name,
+                item.qty,
+                item.quotation ? 'TRUE' : 'FALSE',
+                item.pr ? 'TRUE' : 'FALSE',
+                item.date || '',
+                item.dueDate || '',
+                item.status || 'รอดำเนินการ',
+                item.vendor || '-',
+                item.note || ''
+            ]);
+
+            const csvContent = '\uFEFF' + [headers, ...rows]
+                .map(row => row.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(','))
+                .join('\n');
+
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `PR_Equipment_${currentBrand}_${branch.name.replace(/\s+/g, '_')}.csv`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            showToast('ดาวน์โหลดไฟล์ CSV เรียบร้อย');
+        }
+
+        // Toast Notification
+        let toastTimeout = null;
+        function showToast(msg) {
+            const toast = document.getElementById('toastNotification');
+            document.getElementById('toastMessage').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2500);
+        }
+
+        // Escape HTML helper to prevent XSS
+        function escapeHtml(str) {
+            if (str === null || str === undefined) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        // Search input listener
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            searchQuery = e.target.value;
+            renderTable();
+        });
+
+        // ============================================================================
+        // GEMINI AI DOCUMENT EXTRACTION (PDF / IMAGE -> AUTO-FILL TABLE)
+        // ============================================================================
+        const CUSTOM_API_KEY_STORAGE = 'seki_gemini_custom_api_key';
+        let aiExtractedItems = [];
+
+        function openAiUploadModal() {
+            const branch = getActiveBranch();
+            const brandMeta = BRAND_META[currentBrand];
+            document.getElementById('aiTargetBranchLabel').textContent = `${brandMeta.shortName} - ${branch ? branch.name : ''}`;
+
+            // Load saved custom API key if any
+            const savedKey = localStorage.getItem(CUSTOM_API_KEY_STORAGE) || '';
+            document.getElementById('customGeminiApiKey').value = savedKey;
+
+            // Reset modal UI state
+            document.getElementById('aiFileInput').value = '';
+            document.getElementById('aiSelectedFileBadge').classList.add('hidden');
+            document.getElementById('aiLoadingState').classList.add('hidden');
+            document.getElementById('aiErrorBox').classList.add('hidden');
+            document.getElementById('aiPreviewSection').classList.add('hidden');
+            document.getElementById('aiConfirmImportBtn').disabled = true;
+            aiExtractedItems = [];
+
+            document.getElementById('aiUploadModal').classList.remove('hidden');
+        }
+
+        function closeAiUploadModal() {
+            document.getElementById('aiUploadModal').classList.add('hidden');
+        }
+
+        function saveCustomApiKey(val) {
+            localStorage.setItem(CUSTOM_API_KEY_STORAGE, val.trim());
+            showToast('บันทึก API Key เรียบร้อย');
+        }
+
+        function clearCustomApiKey() {
+            localStorage.removeItem(CUSTOM_API_KEY_STORAGE);
+            document.getElementById('customGeminiApiKey').value = '';
+            showToast('ล้างค่า API Key แล้ว');
+        }
+
+        function handleAiDragOver(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            document.getElementById('aiDropZone').classList.add('border-indigo-600', 'bg-indigo-100/70');
+        }
+
+        function handleAiDragLeave(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            document.getElementById('aiDropZone').classList.remove('border-indigo-600', 'bg-indigo-100/70');
+        }
+
+        function handleAiDrop(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            document.getElementById('aiDropZone').classList.remove('border-indigo-600', 'bg-indigo-100/70');
+            if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+                processUploadedDocument(e.dataTransfer.files[0]);
+            }
+        }
+
+        function handleAiFileSelect(e) {
+            if (e.target.files && e.target.files.length > 0) {
+                processUploadedDocument(e.target.files[0]);
+            }
+        }
+
+        function fileToBase64(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => {
+                    const result = reader.result;
+                    const base64Data = result.split(',')[1];
+                    resolve(base64Data);
+                };
+                reader.onerror = (err) => reject(err);
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // Fetch with exponential backoff for Gemini API reliability
+        async function fetchGeminiWithRetry(url, options, maxRetries = 4) {
+            const delays = [1000, 2000, 4000, 8000];
+            for (let attempt = 0; attempt <= maxRetries; attempt++) {
+                try {
+                    const response = await fetch(url, options);
+                    if (response.ok) {
+                        return await response.json();
+                    }
+                    if ((response.status === 429 || response.status >= 500) && attempt < maxRetries) {
+                        await new Promise(r => setTimeout(r, delays[attempt]));
+                        continue;
+                    }
+                    const errText = await response.text();
+                    throw new Error(`HTTP ${response.status}: ${errText}`);
+                } catch (err) {
+                    if (attempt === maxRetries) throw err;
+                    await new Promise(r => setTimeout(r, delays[attempt]));
+                }
+            }
+        }
+
+        async function processUploadedDocument(file) {
+            const allowedTypes = ['application/pdf', 'image/png', 'image/jpeg', 'image/webp'];
+            if (!allowedTypes.includes(file.type)) {
+                showAiError('รองรับเฉพาะไฟล์ PDF, JPG, PNG และ WEBP เท่านั้น');
+                return;
+            }
+            if (file.size > 15 * 1024 * 1024) {
+                showAiError('ขนาดไฟล์ใหญ่เกิน 15MB กรุณาย่อขนาดไฟล์ก่อนอัปโหลด');
+                return;
+            }
+
+            // Show file badge & loading UI
+            document.getElementById('aiSelectedFileName').textContent = file.name;
+            document.getElementById('aiSelectedFileBadge').classList.remove('hidden');
+            document.getElementById('aiErrorBox').classList.add('hidden');
+            document.getElementById('aiPreviewSection').classList.add('hidden');
+            document.getElementById('aiLoadingState').classList.remove('hidden');
+            document.getElementById('aiConfirmImportBtn').disabled = true;
+
+            try {
+                const base64Data = await fileToBase64(file);
+                const apiKey = document.getElementById('customGeminiApiKey').value.trim() || "";
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+                const todayStr = new Date().toISOString().split('T')[0];
+                const systemPrompt = `คุณคือผู้เชี่ยวชาญด้านการจัดซื้ออุปกรณ์ IT, POS, Network, Software และ CCTV ของบริษัท Seki Group
+หน้าที่ของคุณคืออ่านเอกสารที่แนบมา (ใบเสนอราคา Quotation, ใบขอซื้อ PR, ใบสั่งซื้อ PO หรือใบส่งของ Invoice) แล้วสกัดรายการสินค้า/บริการทั้งหมดออกมาเป็น JSON ตาม Schema ที่กำหนด
+กฎการสกัดข้อมูล:
+1. category: เลือกให้ตรงกับหมวดหมู่ใดหมวดหมู่หนึ่งใน 4 ตัวเลือกนี้เท่านั้น: "Hardware", "Software & License", "Internet & Network", "ระบบ CCTV"
+2. name: ระบุชื่อรุ่น รายละเอียดสเปก และใส่เลขที่อ้างอิงเอกสาร (เช่น QO-xxxx, PR-xx, PO-xx) ต่อท้ายในวงเล็บถ้ามี
+3. qty: จำนวนเป็นตัวเลขจำนวนเต็ม (ค่าเริ่มต้น 1)
+4. quotation: true หากเป็นใบเสนอราคาหรือมีราคาเสนอแล้ว
+5. pr: true หากเอกสารระบุว่าเป็น PR, PO หรือ Invoice แล้ว (หากเป็นแค่ใบเสนอราคาเบื้องต้นให้เป็น false)
+6. date: วันที่ออกเอกสารในรูปแบบ YYYY-MM-DD (ถ้าเป็นปี พ.ศ. ให้แปลงเป็น ค.ศ. เสมอ หากไม่พบให้ใช้วันที่ปัจจุบันคือ ${todayStr})
+7. dueDate: กำหนดส่งมอบหรือวันครบกำหนดชำระในรูปแบบ YYYY-MM-DD (แปลง พ.ศ. เป็น ค.ศ. หากไม่ระบุในเอกสารให้เว้นว่าง "")
+8. status: เลือกจาก "รอดำเนินการ", "กำลังจัดส่ง", "ได้รับแล้ว" (ค่าเริ่มต้น "รอดำเนินการ" ยกเว้นเป็นใบส่งของ/รับของแล้วให้ใช้ "ได้รับแล้ว")
+9. vendor: ชื่อบริษัทผู้ขาย / Vender และเลขที่ใบเสนอราคา/ใบแจ้งหนี้
+10. note: สรุปเงื่อนไขสำคัญ ราคาสุทธิ หรือหมายเหตุสั้นๆ`;
+
+                const payload = {
+                    contents: [
+                        {
+                            role: "user",
+                            parts: [
+                                { text: "วิเคราะห์เอกสารนี้และสกัดรายการอุปกรณ์/บริการทั้งหมดออกมาตามรูปแบบ JSON ที่กำหนด" },
+                                {
+                                    inlineData: {
+                                        mimeType: file.type,
+                                        data: base64Data
+                                    }
+                                }
+                            ]
+                        }
+                    ],
+                    systemInstruction: {
+                        parts: [{ text: systemPrompt }]
+                    },
+                    generationConfig: {
+                        responseMimeType: "application/json",
+                        responseSchema: {
+                            type: "ARRAY",
+                            items: {
+                                type: "OBJECT",
+                                properties: {
+                                    category: {
+                                        type: "STRING",
+                                        enum: ["Hardware", "Software & License", "Internet & Network", "ระบบ CCTV"]
+                                    },
+                                    name: { type: "STRING" },
+                                    qty: { type: "INTEGER" },
+                                    quotation: { type: "BOOLEAN" },
+                                    pr: { type: "BOOLEAN" },
+                                    date: { type: "STRING" },
+                                    dueDate: { type: "STRING" },
+                                    status: {
+                                        type: "STRING",
+                                        enum: ["รอดำเนินการ", "กำลังจัดส่ง", "ได้รับแล้ว", "ยกเลิก"]
+                                    },
+                                    vendor: { type: "STRING" },
+                                    note: { type: "STRING" }
+                                },
+                                required: ["category", "name", "qty", "quotation", "pr", "date", "dueDate", "status", "vendor", "note"],
+                                propertyOrdering: ["category", "name", "qty", "quotation", "pr", "date", "dueDate", "status", "vendor", "note"]
+                            }
+                        }
+                    }
+                };
+
+                const result = await fetchGeminiWithRetry(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const rawText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+                if (!rawText) {
+                    throw new Error('ไม่ได้รับข้อมูลตอบกลับจาก Gemini AI กรุณาลองใหม่อีกครั้ง');
+                }
+
+                const parsedItems = JSON.parse(rawText);
+                if (!Array.isArray(parsedItems) || parsedItems.length === 0) {
+                    throw new Error('ไม่พบรายการสินค้าหรือบริการในเอกสารนี้');
+                }
+
+                aiExtractedItems = parsedItems.map((item, index) => ({
+                    tempId: Date.now() + index,
+                    category: ["Hardware", "Software & License", "Internet & Network", "ระบบ CCTV"].includes(item.category) ? item.category : "Hardware",
+                    name: item.name || "รายการจากเอกสาร",
+                    qty: parseInt(item.qty, 10) || 1,
+                    quotation: Boolean(item.quotation),
+                    pr: Boolean(item.pr),
+                    date: /^\d{4}-\d{2}-\d{2}$/.test(item.date) ? item.date : todayStr,
+                    dueDate: /^\d{4}-\d{2}-\d{2}$/.test(item.dueDate) ? item.dueDate : "",
+                    status: ["รอดำเนินการ", "กำลังจัดส่ง", "ได้รับแล้ว", "ยกเลิก"].includes(item.status) ? item.status : "รอดำเนินการ",
+                    vendor: item.vendor || "-",
+                    note: item.note || ""
+                }));
+
+                document.getElementById('aiLoadingState').classList.add('hidden');
+                renderAiPreviewTable();
+                document.getElementById('aiPreviewSection').classList.remove('hidden');
+                document.getElementById('aiConfirmImportBtn').disabled = false;
+
+            } catch (err) {
+                document.getElementById('aiLoadingState').classList.add('hidden');
+                showAiError(err.message || 'เกิดข้อผิดพลาดในการเชื่อมต่อ Gemini API');
+            }
+        }
+
+        function showAiError(msg) {
+            document.getElementById('aiErrorMessage').textContent = msg;
+            document.getElementById('aiErrorBox').classList.remove('hidden');
+        }
+
+        function renderAiPreviewTable() {
+            const tbody = document.getElementById('aiPreviewTableBody');
+            document.getElementById('aiExtractedCount').textContent = aiExtractedItems.length;
+            tbody.innerHTML = '';
+
+            aiExtractedItems.forEach((item, idx) => {
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-slate-50 align-top';
+                tr.innerHTML = `
+                    <td class="p-2">
+                        <select onchange="updateAiPreviewField(${idx}, 'category', this.value)" class="w-full px-2 py-1 bg-slate-50 border border-slate-200 rounded-lg text-xs font-semibold">
+                            <option value="Hardware" ${item.category === 'Hardware' ? 'selected' : ''}>Hardware</option>
+                            <option value="Software & License" ${item.category === 'Software & License' ? 'selected' : ''}>Software & License</option>
+                            <option value="Internet & Network" ${item.category === 'Internet & Network' ? 'selected' : ''}>Internet & Network</option>
+                            <option value="ระบบ CCTV" ${item.category === 'ระบบ CCTV' ? 'selected' : ''}>ระบบ CCTV</option>
+                        </select>
+                    </td>
+                    <td class="p-2">
+                        <input type="text" value="${escapeHtml(item.name)}" onchange="updateAiPreviewField(${idx}, 'name', this.value)"
+                            class="w-full px-2 py-1 bg-slate-50 border border-slate-200 rounded-lg text-xs font-medium">
+                    </td>
+                    <td class="p-2 text-center">
+                        <input type="number" min="1" value="${item.qty}" onchange="updateAiPreviewField(${idx}, 'qty', parseInt(this.value, 10) || 1)"
+                            class="w-14 text-center px-1.5 py-1 bg-slate-50 border border-slate-200 rounded-lg text-xs font-bold">
+                    </td>
+                    <td class="p-2 text-center">
+                        <select onchange="updateAiPreviewField(${idx}, 'quotation', this.value === 'true')" class="px-2 py-1 bg-slate-50 border border-slate-200 rounded-lg text-xs font-bold">
+                            <option value="true" ${item.quotation ? 'selected' : ''}>TRUE</option>
+                            <option value="false" ${!item.quotation ? 'selected' : ''}>FALSE</option>
+                        </select>
+                    </td>
+                    <td class="p-2 text-center">
+                        <select onchange="updateAiPreviewField(${idx}, 'pr', this.value === 'true')" class="px-2 py-1 bg-slate-50 border border-slate-200 rounded-lg text-xs font-bold">
+                            <option value="true" ${item.pr ? 'selected' : ''}>TRUE</option>
+                            <option value="false" ${!item.pr ? 'selected' : ''}>FALSE</option>
+                        </select>
+                    </td>
+                    <td class="p-2 text-center">
+                        <input type="date" value="${item.date || ''}" onchange="updateAiPreviewField(${idx}, 'date', this.value)"
+                            class="px-1.5 py-1 bg-slate-50 border border-slate-200 rounded-lg text-xs">
+                    </td>
+                    <td class="p-2 text-center">
+                        <input type="date" value="${item.dueDate || ''}" onchange="updateAiPreviewField(${idx}, 'dueDate', this.value)"
+                            class="px-1.5 py-1 bg-slate-50 border border-slate-200 rounded-lg text-xs">
+                    </td>
+                    <td class="p-2">
+                        <input type="text" value="${escapeHtml(item.vendor)}" onchange="updateAiPreviewField(${idx}, 'vendor', this.value)"
+                            class="w-full px-2 py-1 bg-slate-50 border border-slate-200 rounded-lg text-xs">
+                    </td>
+                    <td class="p-2">
+                        <input type="text" value="${escapeHtml(item.note)}" onchange="updateAiPreviewField(${idx}, 'note', this.value)"
+                            class="w-full px-2 py-1 bg-slate-50 border border-slate-200 rounded-lg text-xs">
+                    </td>
+                    <td class="p-2 text-center">
+                        <button type="button" onclick="removeAiPreviewRow(${idx})" class="p-1.5 text-slate-400 hover:text-rose-600 rounded-lg transition">
+                            <i class="fa-solid fa-trash-can text-xs"></i>
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function updateAiPreviewField(idx, field, value) {
+            if (aiExtractedItems[idx]) {
+                aiExtractedItems[idx][field] = value;
+            }
+        }
+
+        function removeAiPreviewRow(idx) {
+            aiExtractedItems.splice(idx, 1);
+            renderAiPreviewTable();
+            document.getElementById('aiConfirmImportBtn').disabled = aiExtractedItems.length === 0;
+        }
+
+        function addEmptyAiPreviewRow() {
+            const todayStr = new Date().toISOString().split('T')[0];
+            aiExtractedItems.push({
+                tempId: Date.now(),
+                category: "Hardware",
+                name: "",
+                qty: 1,
+                quotation: true,
+                pr: false,
+                date: todayStr,
+                dueDate: "",
+                status: "รอดำเนินการ",
+                vendor: "-",
+                note: ""
+            });
+            renderAiPreviewTable();
+            document.getElementById('aiConfirmImportBtn').disabled = false;
+        }
+
+        function confirmImportAiItems() {
+            const branch = getActiveBranch();
+            if (!branch || aiExtractedItems.length === 0) return;
+
+            const validItems = aiExtractedItems
+                .filter(i => i.name && i.name.trim() !== '')
+                .map((item, idx) => ({
+                    id: Date.now() + idx + 1,
+                    category: item.category,
+                    name: item.name.trim(),
+                    qty: parseInt(item.qty, 10) || 1,
+                    quotation: Boolean(item.quotation),
+                    pr: Boolean(item.pr),
+                    date: item.date || "",
+                    dueDate: item.dueDate || "",
+                    status: item.status || "รอดำเนินการ",
+                    vendor: (item.vendor && item.vendor.trim()) ? item.vendor.trim() : "-",
+                    note: item.note ? item.note.trim() : ""
+                }));
+
+            if (validItems.length === 0) {
+                showAiError('กรุณาระบุชื่อรายการอุปกรณ์อย่างน้อย 1 รายการก่อนนำเข้า');
+                return;
+            }
+
+            branch.items.push(...validItems);
+            saveDatabase();
+            renderBranchTabs();
+            updateStats();
+            renderTable();
+            closeAiUploadModal();
+            showToast(`นำเข้าข้อมูลจาก AI สำเร็จ ${validItems.length} รายการ`);
+        }
+
+        // Initialize on window load
+        window.onload = function() {
+            initDatabase();
+            updateBrandCounts();
+            switchBrand('handroll');
+        };
+    </script>
+</body>
+</html>
